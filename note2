@@ -3,10 +3,17 @@ import urllib.request
 import urllib.error
 import traceback
 
-URL = "https://example.com"
+URL = "https://gqms.hyundai-steel.com/Xmain"
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code,
+                         msg, headers, newurl):
+        return None
+
+opener = urllib.request.build_opener(NoRedirect())
 
 print("=" * 60)
-print("Python HTTPS 통신 테스트")
+print("GQMS HTTPS 연결 테스트")
 print("=" * 60)
 
 try:
@@ -15,15 +22,18 @@ try:
         method="GET"
     )
 
-    with urllib.request.urlopen(req, timeout=15) as response:
-        print("통신 성공")
+    with opener.open(req, timeout=15) as response:
         print("HTTP Status:", response.status)
-        print("Content-Type:", response.headers.get("Content-Type"))
-        print("응답 크기:", len(response.read()), "bytes")
+        print("Content-Type:",
+              response.headers.get("Content-Type"))
+        print("응답 크기:",
+              len(response.read()), "bytes")
 
 except urllib.error.HTTPError as e:
-    print("HTTP 오류:", e.code)
-    print("서버 응답 수신 성공")
+    print("HTTP Status:", e.code)
+    print("Content-Type:",
+          e.headers.get("Content-Type"))
+    print("서버 또는 중간 프록시 응답 수신")
 
 except Exception:
     traceback.print_exc()
