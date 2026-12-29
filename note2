@@ -1,41 +1,11 @@
-
-import urllib.request
-import urllib.error
-import traceback
-
-URL = "https://gqms.hyundai-steel.com/Xmain"
-
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code,
-                         msg, headers, newurl):
-        return None
-
-opener = urllib.request.build_opener(NoRedirect())
-
-print("=" * 60)
-print("GQMS HTTPS 연결 테스트")
-print("=" * 60)
-
-try:
-    req = urllib.request.Request(
-        URL,
-        method="GET"
-    )
-
-    with opener.open(req, timeout=15) as response:
-        print("HTTP Status:", response.status)
-        print("Content-Type:",
-              response.headers.get("Content-Type"))
-        print("응답 크기:",
-              len(response.read()), "bytes")
-
-except urllib.error.HTTPError as e:
-    print("HTTP Status:", e.code)
-    print("Content-Type:",
-          e.headers.get("Content-Type"))
-    print("서버 또는 중간 프록시 응답 수신")
-
-except Exception:
-    traceback.print_exc()
-
-print("\n테스트 종료")
+HTTP/1.1 200 200
+Date: Tue, 29 Dec 2026 22:28:48 GMT
+Server: Apache
+Access-Control-Allow-Methods: POST,GET,OPTIONS,DELETE
+Access-Control-Max-Age: 3600
+Access-Control-Allow-Headers: x-requested-with
+Access-Control-Allow-Origin: 
+Keep-Alive: timeout=5, max=98
+Connection: Keep-Alive
+Content-Type: text/xml;charset=UTF-8
+Content-Length: 364950
