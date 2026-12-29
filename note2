@@ -1,26 +1,37 @@
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
+url = "https://gqms.hyundai-steel.com/XMain"
+body = b'<?xml version="1.0" encoding="utf-8"?><Root><Parameters/></Root>'
 
-opener = urllib.request.build_opener(NoRedirect())
+req = urllib.request.Request(
+    url,
+    data=body,
+    headers={"Content-Type": "text/xml; charset=UTF-8"},
+    method="POST",
+)
 
-for url in (
-    "https://gqms.hyundai-steel.com/XMain",
-    "http://gqms.hyundai-steel.com/XMain",
-):
-    print(f"\n{url}")
-    try:
-        req = urllib.request.Request(url, method="GET")
-        with opener.open(req, timeout=15) as response:
-            print("Status:", response.status)
-            print("Content-Type:", response.headers.get("Content-Type"))
-    except urllib.error.HTTPError as error:
-        print("Status:", error.code)
-        print("Content-Type:", error.headers.get("Content-Type"))
-        print("Location:", error.headers.get("Location"))
-        print("WWW-Authenticate 존재:", "WWW-Authenticate" in error.headers)
-    except Exception as error:
-        print("연결 오류:", type(error).__name__, str(error))
+try:
+    with urllib.request.urlopen(req, timeout=15) as res:
+        status = res.status
+        data = res.read(65536)
+        content_type = res.headers.get("Content-Type")
+except urllib.error.HTTPError as err:
+    status = err.code
+    data = err.read(65536)
+    content_type = err.headers.get("Content-Type")
+except Exception as err:
+    print("연결 오류:", type(err).__name__, str(err))
+    raise SystemExit
+
+print("HTTP Status:", status)
+print("Content-Type:", content_type)
+
+try:
+    root = ET.fromstring(data)
+    for key in ("ErrorCode", "ErrorMsg"):
+        node = root.find(f'.//{{*}}Parameter[@id="{key}"]')
+        print(f"{key}:", node.text if node is not None else "없음")
+except ET.ParseError:
+    print("XML 응답 여부: 아니요")
