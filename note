@@ -1,56 +1,156 @@
+XPlatform PID: [14420]
 
-import psutil
-from pywinauto import Desktop
+======================================================================
+탐색 방식: win32
+======================================================================
 
-pids = []
+[WINDOW]
+HWND: 1117466
+제목:
+클래스: CyWindowClass
+위치: (L0, T0, R0, B0)
+표시 여부: False
+하위 컨트롤 수: 0
 
-for proc in psutil.process_iter(["pid", "name"]):
-    if (proc.info["name"] or "").lower() == "xplatform.exe":
-        pids.append(proc.info["pid"])
+[WINDOW]
+HWND: 1444104
+제목:
+클래스: CyWindowClass
+위치: (L781, T483, R1139, B550)
+표시 여부: False
+하위 컨트롤 수: 0
 
-if not pids:
-    print("XPlatform이 실행되고 있지 않습니다.")
-    raise SystemExit
+[WINDOW]
+HWND: 592094
+제목:
+클래스: CyWindowClass
+위치: (L0, T0, R0, B0)
+표시 여부: False
+하위 컨트롤 수: 0
 
-print("XPlatform PID:", pids)
+[WINDOW]
+HWND: 1772874
+제목:
+클래스: CyWindowClass
+위치: (L833, T186, R957, B247)
+표시 여부: False
+하위 컨트롤 수: 0
 
-for backend in ["win32", "uia"]:
+[WINDOW]
+HWND: 6491276
+제목:
+클래스: CyWindowClass
+위치: (L656, T126, R834, B217)
+표시 여부: False
+하위 컨트롤 수: 0
 
-    print("\n" + "=" * 70)
-    print("탐색 방식:", backend)
-    print("=" * 70)
+[WINDOW]
+HWND: 3607808
+제목:
+클래스: CyWindowClass
+위치: (L481, T126, R657, B427)
+표시 여부: False
+하위 컨트롤 수: 0
 
-    desktop = Desktop(backend=backend)
+[WINDOW]
+HWND: 1117450
+제목:
+클래스: CyWindowClass
+위치: (L330, T66, R482, B247)
+표시 여부: False
+하위 컨트롤 수: 0
 
-    for window in desktop.windows():
+[WINDOW]
+HWND: 330042
+제목:
+클래스: CyWindowClass
+위치: (L0, T0, R0, B0)
+표시 여부: False
+하위 컨트롤 수: 0
 
-        try:
-            if window.element_info.process_id not in pids:
-                continue
+[WINDOW]
+HWND: 4917564
+제목:
+클래스: CyWindowClass
+위치: (L0, T0, R0, B0)
+표시 여부: False
+하위 컨트롤 수: 0
 
-            print("\n[WINDOW]")
-            print("HWND:", window.handle)
-            print("제목:", window.window_text())
-            print("클래스:", window.class_name())
-            print("위치:", window.rectangle())
-            print("표시 여부:", window.is_visible())
+[WINDOW]
+HWND: 854476
+제목:
+클래스: CyWindowClass
+위치: (L0, T0, R1920, B1032)
+표시 여부: True
+하위 컨트롤 수: 12
+  이름:  | 클래스: CyWindowClass | 유형:
+  이름:  | 클래스: Shell Embedding | 유형:
+  이름:  | 클래스: CyWindowClass | 유형:
+  이름:  | 클래스: Shell Embedding | 유형:
+  이름:  | 클래스: CyWindowClass | 유형:
+  이름:  | 클래스: Shell Embedding | 유형:
+  이름:  | 클래스: CyWindowClass | 유형:
+  이름:  | 클래스: Shell Embedding | 유형:
+  이름:  | 클래스: CyWindowClass | 유형:
+  이름:  | 클래스: Shell Embedding | 유형:
+  이름:  | 클래스: CyWindowClass | 유형:
+  이름:  | 클래스: Shell Embedding | 유형:
 
-            controls = window.descendants()
+[WINDOW]
+HWND: 1771974
+제목: MessageWnd
+클래스: MessageWnd
+위치: (L0, T0, R0, B0)
+표시 여부: False
+하위 컨트롤 수: 0
 
-            print("하위 컨트롤 수:", len(controls))
+[WINDOW]
+HWND: 330200
+제목: MessageWnd
+클래스: MessageWnd
+위치: (L0, T0, R0, B0)
+표시 여부: False
+하위 컨트롤 수: 0
 
-            for control in controls:
-                try:
-                    print(
-                        "  이름:", control.window_text(),
-                        "| 클래스:", control.class_name(),
-                        "| 유형:", control.element_info.control_type
-                    )
-                except Exception:
-                    continue
+[WINDOW]
+HWND: 1050844
+제목:
+클래스: CyWindowClass
+위치: (L0, T0, R136, B100)
+표시 여부: False
+하위 컨트롤 수: 0
 
-        except Exception as e:
-            print("탐색 오류:", e)
+[WINDOW]
+HWND: 854040
+제목: M
+클래스: MSCTFIME UI
+위치: (L0, T0, R0, B0)
+표시 여부: False
+하위 컨트롤 수: 0
 
-print("\n탐색 완료")
-input("Enter를 누르면 종료됩니다.")
+[WINDOW]
+HWND: 919762
+제목: Default IME
+클래스: IME
+위치: (L0, T0, R0, B0)
+표시 여부: False
+하위 컨트롤 수: 0
+
+======================================================================
+탐색 방식: uia
+======================================================================
+
+[WINDOW]
+HWND: 854476
+제목:
+클래스: CyWindowClass
+위치: (L0, T0, R1920, B1032)
+표시 여부: True
+하위 컨트롤 수: 4
+  이름:  | 클래스: CyWindowClass | 유형: Pane
+  이름:  | 클래스: Shell Embedding | 유형: Pane
+  이름:  | 클래스: CyWindowClass | 유형: Pane
+  이름:  | 클래스: Shell Embedding | 유형: Pane
+
+탐색 완료
+Enter를 누르면 종료됩니다.
