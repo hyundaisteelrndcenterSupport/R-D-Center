@@ -1,42 +1,19 @@
 
-import psutil
+from pywinauto import Desktop
 
 print("=" * 80)
-print("XPlatform 관련 프로세스 탐색")
+print("Win32 방식 창 탐색")
 print("=" * 80)
 
-keywords = [
-    "xplatform",
-    "tobesoft",
-    "nexacro",
-    "xlauncher",
-    "xruntime"
-]
-
-for proc in psutil.process_iter(
-    ["pid", "name", "exe"]
-):
+for window in Desktop(backend="win32").windows():
     try:
-        info = proc.info
-        name = info["name"] or ""
-        exe = info["exe"] or ""
-
-        if (
-            info["pid"] == 8096
-            or any(
-                k in (name + exe).lower()
-                for k in keywords
-            )
-        ):
-            print(f"PID: {info['pid']}")
-            print(f"프로세스: {name}")
-            print(f"실행 경로: {exe}")
-            print("-" * 80)
-
-    except (
-        psutil.NoSuchProcess,
-        psutil.AccessDenied
-    ):
+        print(
+            f"PID: {window.process_id()} | "
+            f"HWND: {window.handle} | "
+            f"제목: {window.window_text()} | "
+            f"클래스: {window.class_name()}"
+        )
+    except Exception:
         continue
 
 input("Enter를 누르면 종료됩니다.")
