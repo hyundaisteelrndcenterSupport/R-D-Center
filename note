@@ -1,0 +1,12 @@
+POST /XMain HTTP/1.1
+Host: gqms.hyundai-steel.com
+Accept: */*
+Accept-Encoding: gzip, deflate
+Cache-Control: no-cache
+Content-Type: text/xml; charset=UTF-8
+Referer: https://gqms.hyundai-steel.com/xp/she_hp/HP7101M.xfdl
+User-Agent: XPLATFORM/9.1 (compatible; Mozilla/4.0; MSIE7.0; Device=Win64; OS=Professional; Screen=1920*1080*16M)
+Cookie: JSESSIONID=BAFD0B8AD17F7AD500DCFAA7DE7DB50C.worker_B; gv_para1=; gv_para2=; gv_para3=; SCOUTER=z7jqt172reqin1; Max-Age=2147483647; HttpOnly=;
+Content-Length: 3181
+Connection: Keep-Alive
+Pragma: no-cache
