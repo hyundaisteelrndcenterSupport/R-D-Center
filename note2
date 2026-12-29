@@ -1,3 +1,2 @@
-usage: Monthly_Collector.py [-h] (--url URL | --file FILE)
-                            [--template TEMPLATE] [--db DB] [--hourly]
-Monthly_Collector.py: error: one of the arguments --url --file is required
+C:\SafetyQuest\data\ventilation>python Monthly_Collector.py --url "https://gqms.hyundai-steel.com/Xmain" --hourly
+수집 실패: [WinError 1260] 그룹 정책에서 이 프로그램을 차단했습니다. 자세한 내용은 시스템 관리자에게 문의하십시오
