@@ -1,407 +1,56 @@
-================================================================================
-Win32 방식 창 탐색
-================================================================================
-PID: 17812 | HWND: 134184 | 제목: SCREENSAFER | 클래스: SCREENSAFER
-PID: 17812 | HWND: 199714 | 제목: SCREENSAFER | 클래스: SCREENSAFER
-PID: 13920 | HWND: 131208 | 제목:  | 클래스: ThumbnailDeviceHelperWnd
-PID: 13920 | HWND: 66030 | 제목:  | 클래스: ForegroundStaging
-PID: 13920 | HWND: 1245360 | 제목:  | 클래스: ForegroundStaging
-PID: 13920 | HWND: 66178 | 제목:  | 클래스: ATL:00007FFA7CFDB050
-PID: 13920 | HWND: 66140 | 제목: 배터리 수준 | 클래스: SystemTray_Main
-PID: 13920 | HWND: 65876 | 제목:  | 클래스: tooltips_class32
-PID: 13920 | HWND: 65850 | 제목:  | 클래스: Shell_TrayWnd
-PID: 13920 | HWND: 65886 | 제목:  | 클래스: tooltips_class32
-PID: 13920 | HWND: 65878 | 제목:  | 클래스: Shell_SecondaryTrayWnd
-PID: 14744 | HWND: 3148546 | 제목:  | 클래스: WindowsDashboard
-PID: 1748 | HWND: 526580 | 제목:  | 클래스: Auto-Suggest Dropdown
-PID: 8096 | HWND: 264238 | 제목:  | 클래스: CyWindowClass
-PID: 1748 | HWND: 461324 | 제목:  | 클래스: Auto-Suggest Dropdown
-PID: 1748 | HWND: 330308 | 제목:  | 클래스: WindowsForms10.tooltips_class32.app.0.bb8560_r18_ad1
-PID: 13920 | HWND: 132060 | 제목: 시스템 트레이 오버플로 창입니다. | 클래스: TopLevelWindowForOverflowXamlIsland
-PID: 12624 | HWND: 133092 | 제목: Copilot Quick View | 클래스: Microsoft Copilot (Undocked) Host
-PID: 15272 | HWND: 329610 | 제목: Microsoft Teams | 클래스: TeamsWebView
-PID: 18404 | HWND: 263336 | 제목: CDA Server | 클래스: CDA Server Class
-PID: 11432 | HWND: 197344 | 제목:  | 클래스: CPPToolTip
-PID: 11432 | HWND: 131754 | 제목:  | 클래스: CPPToolTip
-PID: 14192 | HWND: 525154 | 제목: Screen TRACER Login | 클래스: #32770
-PID: 14192 | HWND: 66674 | 제목: Screen TRACER (Ver : 1) | 클래스: #32770
-PID: 17812 | HWND: 131982 | 제목:  | 클래스: tooltips_class32
-PID: 14476 | HWND: 66160 | 제목:  | 클래스: #32770
-PID: 13920 | HWND: 65918 | 제목:  | 클래스: tooltips_class32
-PID: 8096 | HWND: 1050790 | 제목:  | 클래스: CyWindowClass
-PID: 8096 | HWND: 1050850 | 제목:  | 클래스: CyWindowClass
-PID: 8096 | HWND: 1444064 | 제목:  | 클래스: CyWindowClass
-PID: 8096 | HWND: 524820 | 제목:  | 클래스: CyWindowClass
-PID: 8096 | HWND: 460484 | 제목:  | 클래스: CyWindowClass
-PID: 8096 | HWND: 1968394 | 제목:  | 클래스: CyWindowClass
-PID: 8096 | HWND: 723418 | 제목:  | 클래스: CyWindowClass
-PID: 8096 | HWND: 1116468 | 제목:  | 클래스: CyWindowClass
-PID: 8096 | HWND: 264506 | 제목:  | 클래스: CyWindowClass
-PID: 13920 | HWND: 2493298 | 제목:  | 클래스: tooltips_class32
-PID: 13920 | HWND: 134210 | 제목:  | 클래스: tooltips_class32
-PID: 13920 | HWND: 1313816 | 제목:  | 클래스: tooltips_class32
-PID: 24124 | HWND: 396370 | 제목:  | 클래스: PseudoConsoleWindow
-PID: 23788 | HWND: 3410652 | 제목: C:\Windows\system32\cmd.exe - python  test2.py | 클래스: CASCADIA_HOSTING_WINDOW_CLASS
-PID: 2528 | HWND: 527558 | 제목: 팝업 호스트 | 클래스: Xaml_WindowedPopupClass
-PID: 2528 | HWND: 396300 | 제목: 팝업 호스트 | 클래스: Xaml_WindowedPopupClass
-PID: 2528 | HWND: 134048 | 제목: test2.py - 메모장 | 클래스: Notepad
-PID: 24500 | HWND: 3083284 | 제목:  | 클래스: PseudoConsoleWindow
-PID: 23788 | HWND: 658318 | 제목: C:\Windows\system32\cmd.exe - python  test.py | 클래스: CASCADIA_HOSTING_WINDOW_CLASS
-PID: 13920 | HWND: 198682 | 제목: DesktopWindowXamlSource | 클래스: Windows.UI.Core.CoreWindow
-PID: 23112 | HWND: 198648 | 제목: R-D-Center/note at main · hyundaisteelrndcenterSupport/R-D-Center - Chrome | 클래스: Chrome_WidgetWin_1
-PID: 13920 | HWND: 68722 | 제목: 팝업 호스트 | 클래스: Microsoft.UI.Content.PopupWindowSiteBridge
-PID: 13920 | HWND: 2165496 | 제목: 팝업 호스트 | 클래스: Microsoft.UI.Content.PopupWindowSiteBridge
-PID: 13920 | HWND: 5442348 | 제목: 팝업 호스트 | 클래스: Microsoft.UI.Content.PopupWindowSiteBridge
-PID: 13920 | HWND: 395606 | 제목:  | 클래스: tooltips_class32
-PID: 13920 | HWND: 591902 | 제목: Xplatform_Test - 파일 탐색기 | 클래스: CabinetWClass
-PID: 13920 | HWND: 133950 | 제목:  | 클래스: tooltips_class32
-PID: 13920 | HWND: 853068 | 제목: ventilation - 파일 탐색기 | 클래스: CabinetWClass
-PID: 4868 | HWND: 197938 | 제목: 메일 외 페이지 1개 - 회사 - Microsoft​ Edge | 클래스: Chrome_WidgetWin_1
-PID: 26408 | HWND: 789602 | 제목:  | 클래스: PseudoConsoleWindow
-PID: 23788 | HWND: 264230 | 제목: C:\Windows\system32\cmd.exe | 클래스: CASCADIA_HOSTING_WINDOW_CLASS
-PID: 8096 | HWND: 657862 | 제목:  | 클래스: CyWindowClass
-PID: 14744 | HWND: 2493332 | 제목:  | 클래스: MessageWindowClass
-PID: 24188 | HWND: 2362222 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 22120 | HWND: 199822 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 22120 | HWND: 265342 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 22120 | HWND: 724100 | 제목:  | 클래스: Base_PowerMessageWindow
-PID: 1804 | HWND: 3214034 | 제목:  | 클래스: crashpad_SessionEndWatcher
-PID: 14744 | HWND: 199774 | 제목:  | 클래스: MessageWindowClass
-PID: 8108 | HWND: 134148 | 제목:  | 클래스: WinBridgeComm
-PID: 13920 | HWND: 658060 | 제목:  | 클래스: WorkerW
-PID: 13920 | HWND: 330362 | 제목: GDI+ Window (Explorer.EXE) | 클래스: GDI+ Hook Window Class
-PID: 13920 | HWND: 592634 | 제목:  | 클래스: setupmsgwnd
-PID: 13920 | HWND: 330288 | 제목: 진행률 | 클래스: OperationStatusWindow
-PID: 13920 | HWND: 394456 | 제목:  | 클래스: WorkerW
-PID: 1748 | HWND: 197968 | 제목:  | 클래스: tooltips_class32
-PID: 8096 | HWND: 2558258 | 제목: MessageWnd | 클래스: MessageWnd
-PID: 1748 | HWND: 590920 | 제목:  | 클래스: tooltips_class32
-PID: 1748 | HWND: 592414 | 제목:  | 클래스: tooltips_class32
-PID: 1748 | HWND: 788738 | 제목: Fiddler - HTTP Debugging Proxy | 클래스: WindowsForms10.Window.0.app.0.bb8560_r18_ad1
-PID: 1748 | HWND: 461424 | 제목:  | 클래스: tooltips_class32
-PID: 1748 | HWND: 526898 | 제목: .NET-BroadcastEventWindow.4.0.0.0.bb8560.0 | 클래스: .NET-BroadcastEventWindow.4.0.0.0.bb8560.0
-PID: 1748 | HWND: 395840 | 제목: GDI+ Window (Fiddler.exe) | 클래스: GDI+ Hook Window Class
-PID: 13920 | HWND: 65940 | 제목:  | 클래스: ApplicationManager_DesktopShellWindow
-PID: 6748 | HWND: 199166 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 2152 | HWND: 264076 | 제목:  | 클래스: Windows.UI.Core.CoreWindow
-PID: 2152 | HWND: 590076 | 제목:  | 클래스: PersonalizationThemeChangeListener
-PID: 2152 | HWND: 854210 | 제목:  | 클래스: WorkerW
-PID: 13920 | HWND: 133612 | 제목:  | 클래스: WorkerW
-PID: 14476 | HWND: 66198 | 제목:  | 클래스: #32770
-PID: 14240 | HWND: 65904 | 제목: TSAUIMain | 클래스: #32770
-PID: 19400 | HWND: 657690 | 제목: NotifyIconWindowTitle | 클래스: NotifyIconWindowClass
-PID: 23112 | HWND: 657506 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 24508 | HWND: 67640 | 제목: C:\Windows\system32\cmd.exe | 클래스: ConsoleWindowClass
-PID: 5224 | HWND: 132468 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 23112 | HWND: 328554 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 23112 | HWND: 263442 | 제목:  | 클래스: Base_PowerMessageWindow
-PID: 10368 | HWND: 198554 | 제목:  | 클래스: crashpad_SessionEndWatcher
-PID: 12624 | HWND: 133100 | 제목:  | 클래스: Microsoft Copilot (Undocked) Staging Area
-PID: 12624 | HWND: 262232 | 제목: .NET-BroadcastEventWindow.479dfd.0 | 클래스: .NET-BroadcastEventWindow.479dfd.0
-PID: 20496 | HWND: 67516 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 6748 | HWND: 67504 | 제목: Copilot | 클래스: Chrome_WidgetWin_1
-PID: 19492 | HWND: 67490 | 제목:  | 클래스: crashpad_SessionEndWatcher
-PID: 6748 | HWND: 67496 | 제목:  | 클래스: Chrome_StatusTrayWindow
-PID: 6748 | HWND: 67492 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 6748 | HWND: 133020 | 제목:  | 클래스: Base_PowerMessageWindow
-PID: 13628 | HWND: 133016 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 22004 | HWND: 67454 | 제목:  | 클래스: ContextSwitcherImpl
-PID: 22004 | HWND: 67446 | 제목:  | 클래스: ATL:00007FFA2EABE0C0
-PID: 22004 | HWND: 67438 | 제목:  | 클래스: ATL:00007FFA2EABE0C0
-PID: 22004 | HWND: 67432 | 제목:  | 클래스: ATL:00007FFA2EABE0C0
-PID: 22004 | HWND: 132554 | 제목: OneDrive | 클래스: SkyDrive Class Name {090B42FF-7B26-4416-99B6-CB17896CF07C}-Personal
-PID: 22004 | HWND: 395008 | 제목:  | 클래스: ATL:00007FFA2EABE0C0
-PID: 22264 | HWND: 459846 | 제목: Microsoft OneDrive Sync Service | 클래스: Nucleus Auth Window
-PID: 22264 | HWND: 132942 | 제목:  | 클래스: ATL:00007FFA2EABE0C0
-PID: 13628 | HWND: 67394 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 15272 | HWND: 67384 | 제목: Microsoft Teams | 클래스: TeamsWebView
-PID: 13628 | HWND: 67360 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 8064 | HWND: 67308 | 제목:  | 클래스: HwndWrapper[DefaultDomain;;2ef1b1e0-cc44-4015-91ac-791e02b02544]
-PID: 15272 | HWND: 67302 | 제목:  | 클래스: TeamsMessageWindow
-PID: 8064 | HWND: 67296 | 제목: MediaContextNotificationWindow | 클래스: HwndWrapper[DefaultDomain;;8090154c-b299-46d1-a957-8a365b71b065]
-PID: 8064 | HWND: 67294 | 제목: SystemResourceNotifyWindow | 클래스: HwndWrapper[DefaultDomain;;b1208d4c-29cb-4541-a611-f9cf2929fbcd]
-PID: 8064 | HWND: 263824 | 제목:  | 클래스: Hidden Window of the IM Abstraction layer
-PID: 8064 | HWND: 67242 | 제목:  | 클래스: LCCHiddenWindowClass
-PID: 8064 | HWND: 67240 | 제목:  | 클래스: DeviceActivityManager::Window
-PID: 8064 | HWND: 67238 | 제목:  | 클래스: RemoteSession::Window
-PID: 8064 | HWND: 67236 | 제목:  | 클래스: CVdiManager
-PID: 8064 | HWND: 67234 | 제목:  | 클래스: ConverComCallTaskWindow
-PID: 8064 | HWND: 67232 | 제목:  | 클래스: Communicator Handset Window
-PID: 8064 | HWND: 67228 | 제목:  | 클래스: Communicator Deskphone Window
-PID: 8064 | HWND: 67218 | 제목:  | 클래스: SipSocketWindowClassName-8b6971c6-0cee-4668-b687-b57d11b7da38
-PID: 8064 | HWND: 132746 | 제목: CUccMediaDeviceManager | 클래스: CUccMediaDeviceManager
-PID: 8064 | HWND: 67208 | 제목: Rtc Video PnP Listener | 클래스: RtcPalVideoPnPMonitorHWND
-PID: 8064 | HWND: 132660 | 제목:  | 클래스: LCCBLUIManager
-PID: 8064 | HWND: 67172 | 제목:  | 클래스: MSO_BORDEREFFECT_WINDOW_CLASS
-PID: 8064 | HWND: 67170 | 제목:  | 클래스: MSO_BORDEREFFECT_WINDOW_CLASS
-PID: 8064 | HWND: 67168 | 제목:  | 클래스: MSO_BORDEREFFECT_WINDOW_CLASS
-PID: 8064 | HWND: 132700 | 제목:  | 클래스: MSO_BORDEREFFECT_WINDOW_CLASS
-PID: 8064 | HWND: 67156 | 제목:  | 클래스: LyncMsoMainWindowProc
-PID: 8064 | HWND: 67130 | 제목: OfficePowerManagerWindow | 클래스: OfficePowerManagerWindow
-PID: 8064 | HWND: 67126 | 제목: GDI+ Window (Lync.exe) | 클래스: GDI+ Hook Window Class
-PID: 8064 | HWND: 132738 | 제목:  | 클래스: MsoStdCompMgr
-PID: 8064 | HWND: 198266 | 제목:  | 클래스: SipSocketWindowClassName-8b6971c6-0cee-4668-b687-b57d11b7da38
-PID: 8064 | HWND: 1115518 | 제목: LogCheckerHiddenRootWindow_ETL | 클래스: LogCheckerHiddenRootWindow_ETL
-PID: 8064 | HWND: 132648 | 제목: LogCheckerLogRolloverHandlerHiddenWindow | 클래스: LogCheckerLogRolloverHandlerHiddenWindow
-PID: 8064 | HWND: 67108 | 제목:  | 클래스: ARC Event Window 00
-PID: 8064 | HWND: 394772 | 제목:  | 클래스: ARC Event Window 00
-PID: 18564 | HWND: 198088 | 제목:  | 클래스: DeviceNotificationObserverWinClass0
-PID: 18564 | HWND: 67096 | 제목: Rtc Video PnP Listener | 클래스: RtcPalVideoPnPMonitorHWND
-PID: 18564 | HWND: 67084 | 제목:  | 클래스: SkyLibWindowsReactor
-PID: 15272 | HWND: 67072 | 제목:  | 클래스: ContextSwitcherImpl
-PID: 18564 | HWND: 132606 | 제목:  | 클래스: TeamsMessageWindow
-PID: 13788 | HWND: 329212 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 13628 | HWND: 67054 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 13788 | HWND: 67042 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 13788 | HWND: 919002 | 제목:  | 클래스: Base_PowerMessageWindow
-PID: 13676 | HWND: 132466 | 제목:  | 클래스: crashpad_SessionEndWatcher
-PID: 15272 | HWND: 131650 | 제목: DDE Server Window | 클래스: OleDdeWndClass
-PID: 15272 | HWND: 262248 | 제목:  | 클래스: TeamsMessageWindow
-PID: 4868 | HWND: 66960 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 20536 | HWND: 132512 | 제목: SystemResourceNotifyWindow | 클래스: HwndWrapper[SCNotification.exe;;2d79ca9c-c432-4cd3-ae11-f480f2824362]
-PID: 20536 | HWND: 198034 | 제목: .NET-BroadcastEventWindow.4.0.0.0.34f5582.0 | 클래스: .NET-BroadcastEventWindow.4.0.0.0.34f5582.0
-PID: 20536 | HWND: 132508 | 제목:  | 클래스: HwndWrapper[SCNotification.exe;;24c2d3a4-7017-4376-b131-01bd482cfafb]
-PID: 20796 | HWND: 460172 | 제목:  | 클래스: EVERYTHING_TASKBAR_NOTIFICATION
-PID: 20052 | HWND: 263514 | 제목: C:\Windows\system32\cmd.exe | 클래스: ConsoleWindowClass
-PID: 2912 | HWND: 132462 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 18616 | HWND: 263462 | 제목:  | 클래스: crashpad_SessionEndWatcher
-PID: 4868 | HWND: 328992 | 제목:  | 클래스: Chrome_WidgetWin_0
-PID: 4868 | HWND: 394524 | 제목:  | 클래스: Base_PowerMessageWindow
-PID: 18740 | HWND: 132198 | 제목:  | 클래스: #32770
-PID: 18740 | HWND: 132330 | 제목:  | 클래스: ComboLBox
-PID: 14560 | HWND: 66076 | 제목: SCUpgradeClient | 클래스: #32770
-PID: 18288 | HWND: 197826 | 제목: CommAgent | 클래스: #32770
-PID: 18272 | HWND: 459908 | 제목: DSCNTSvr | 클래스: Afx:00400000:1
-PID: 11432 | HWND: 196678 | 제목: Floginctrl | 클래스: Afx:00400000:1
-PID: 11432 | HWND: 197580 | 제목: offlogctrl | 클래스: Afx:04F40000:1
-PID: 11432 | HWND: 197572 | 제목: SDSMan | 클래스: Afx:00400000:1
-PID: 11432 | HWND: 197582 | 제목: _DSHookInsWnd | 클래스: Afx:00400000:1
-PID: 18128 | HWND: 393928 | 제목:  | 클래스: ATL:00007FFA4A19E000
-PID: 18128 | HWND: 262840 | 제목: SecurityHealthSystray | 클래스: SecHealth Window Class
-PID: 18568 | HWND: 394282 | 제목: RealtekAudioBackgroundProcessClass | 클래스: RealtekAudioBackgroundProcessClass
-PID: 17924 | HWND: 328778 | 제목: MCS_PROXY | 클래스: #32770
-PID: 17812 | HWND: 197502 | 제목:  | 클래스: tooltips_class32
-PID: 17812 | HWND: 263098 | 제목: 문서 - 파일 탐색기 | 클래스: CabinetWClass
-PID: 17812 | HWND: 197384 | 제목:  | 클래스: WorkerW
-PID: 17812 | HWND: 262894 | 제목: DesktopWindowXamlSource | 클래스: Windows.UI.Core.CoreWindow
-PID: 17380 | HWND: 132054 | 제목: NetClient6Tray | 클래스: NetClient6Class
-PID: 16052 | HWND: 131832 | 제목: Windows 셸 환경 호스트 | 클래스: Windows.UI.Core.CoreWindow
-PID: 14656 | HWND: 196720 | 제목:  | 클래스: WorkerW
-PID: 14476 | HWND: 131126 | 제목:  | 클래스: VSyncHelper-04ED85D0-5cb6099
-PID: 13920 | HWND: 66208 | 제목: MS_WebcheckMonitor | 클래스: MS_WebcheckMonitor
-PID: 13920 | HWND: 66200 | 제목: BluetoothNotificationAreaIconWindowClass | 클래스: BluetoothNotificationAreaIconWindowClass
-PID: 13920 | HWND: 66192 | 제목: MiracastConnectionWindow | 클래스: MiracastConnectionWindow
-PID: 13920 | HWND: 66188 | 제목:  | 클래스: WorkerW
-PID: 6704 | HWND: 66144 | 제목: CrossDeviceResumeWindow | 클래스: CrossDeviceResumeWindowClass
-PID: 13920 | HWND: 66132 | 제목:  | 클래스: WorkerW
-PID: 13920 | HWND: 66094 | 제목:  | 클래스: WorkerW
-PID: 13920 | HWND: 66096 | 제목:  | 클래스: WorkerW
-PID: 13920 | HWND: 66020 | 제목:  | 클래스: DummyDWMListenerWindow
-PID: 13920 | HWND: 66014 | 제목:  | 클래스: EdgeUiInputTopWndClass
-PID: 13920 | HWND: 65994 | 제목:  | 클래스: EdgeUiInputTopWndClass
-PID: 13920 | HWND: 65956 | 제목:  | 클래스: DummyDWMListenerWindow
-PID: 13920 | HWND: 196640 | 제목:  | 클래스: DummyDWMListenerWindow
-PID: 13920 | HWND: 196648 | 제목:  | 클래스: DummyDWMListenerWindow
-PID: 13920 | HWND: 196650 | 제목:  | 클래스: DummyDWMListenerWindow
-PID: 1748 | HWND: 330282 | 제목:  | 클래스: ComboLBox
-PID: 1748 | HWND: 461478 | 제목:  | 클래스: ComboLBox
-PID: 13920 | HWND: 65954 | 제목:  | 클래스: GamingFallbackWindow
-PID: 13920 | HWND: 65938 | 제목:  | 클래스: Postures Broadcast Listener Class
-PID: 13920 | HWND: 65934 | 제목:  | 클래스: WorkerW
-PID: 13920 | HWND: 65932 | 제목:  | 클래스: WorkerW
-PID: 13920 | HWND: 65928 | 제목:  | 클래스: WorkerW
-PID: 13920 | HWND: 65894 | 제목:  | 클래스: WorkerW
-PID: 13920 | HWND: 65892 | 제목:  | 클래스: WorkerW
-PID: 14240 | HWND: 65870 | 제목: GDI+ Window (iSCPUI.exe) | 클래스: GDI+ Hook Window Class
-PID: 13696 | HWND: 65822 | 제목: The Event Manager Dashboard | 클래스: #32770
-PID: 13980 | HWND: 65816 | 제목: DesktopWindowXamlSource | 클래스: Windows.UI.Core.CoreWindow
-PID: 13920 | HWND: 65810 | 제목:  | 클래스: DDEMLEvent
-PID: 13920 | HWND: 65806 | 제목:  | 클래스: DDEMLMom
-PID: 13828 | HWND: 65792 | 제목: N6HLP32 | 클래스: N6HLP32
-PID: 13648 | HWND: 196636 | 제목: n6mkm | 클래스: N6MKM
-PID: 12048 | HWND: 65770 | 제목: Windows Push Notifications Platform | 클래스: PushNotificationsPowerManagement
-PID: 12628 | HWND: 65758 | 제목: C:\Windows\SoftCamp\SDS\simplemb.exe | 클래스: ConsoleWindowClass
-PID: 8632 | HWND: 131280 | 제목: Task Host Window | 클래스: COMTASKSWINDOWCLASS
-PID: 11732 | HWND: 65752 | 제목: DGPROMPT | 클래스: DGPROMPT_WC
-PID: 2040 | HWND: 65726 | 제목:  | 클래스: #32770
-PID: 11896 | HWND: 65730 | 제목: GDI+ Window (CsSystemTray_8.12.21608.0.exe) | 클래스: GDI+ Hook Window Class
-PID: 11896 | HWND: 65738 | 제목: CsSystemTrayWnd | 클래스: CsSystemTrayWndClass-{5D1151AC-925A-466F-A7C2-A4FF036E9E39}-8.12.21608.0
-PID: 12216 | HWND: 720912 | 제목: DSHLdr64 Install | 클래스: Afx:0000000140000000:1
-PID: 11640 | HWND: 131108 | 제목: DSHLdr Install | 클래스: Afx:00400000:1
-PID: 9684 | HWND: 131192 | 제목: RealtekAudioAdminBackgroundProcessClass | 클래스: RealtekAudioAdminBackgroundProcessClass
-PID: 1668 | HWND: 65604 | 제목: DWM Notification Window | 클래스: Dwm
-PID: 15836 | HWND: 131786 | 제목: Windows 입력 환경 | 클래스: Windows.UI.Core.CoreWindow
-PID: 14476 | HWND: 131764 | 제목:  | 클래스: Internet Explorer_Hidden
-PID: 13300 | HWND: 66348 | 제목:  | 클래스: CicLoaderWndClass
-PID: 8064 | HWND: 263798 | 제목: .NET-BroadcastEventWindow.4.0.0.0.16e6839.0 | 클래스: .NET-BroadcastEventWindow.4.0.0.0.16e6839.0
-PID: 23788 | HWND: 133238 | 제목: DDE Server Window | 클래스: OleDdeWndClass
-PID: 23788 | HWND: 133232 | 제목: DesktopWindowXamlSource | 클래스: Windows.UI.Core.CoreWindow
-PID: 23016 | HWND: 68026 | 제목:  | 클래스: WindowsForms10.Window.0.app.0.15a303f_r10_ad1
-PID: 23016 | HWND: 68022 | 제목:  | 클래스: WindowsForms10.Window.0.app.0.15a303f_r10_ad1
-PID: 23016 | HWND: 68016 | 제목: .NET-BroadcastEventWindow.4.0.0.0.15a303f.0 | 클래스: .NET-BroadcastEventWindow.4.0.0.0.15a303f.0
-PID: 23016 | HWND: 133546 | 제목: GDI+ Window (AIPLabelConverter.exe) | 클래스: GDI+ Hook Window Class
-PID: 23844 | HWND: 1247372 | 제목: 설정 | 클래스: ApplicationFrameWindow
-PID: 23016 | HWND: 68020 | 제목: AIP Label Converter | 클래스: WindowsForms10.Window.8.app.0.15a303f_r10_ad1
-PID: 8096 | HWND: 657868 | 제목:  | 클래스: CyWindowClass
-PID: 8096 | HWND: 199128 | 제목: MessageWnd | 클래스: MessageWnd
-PID: 8064 | HWND: 67116 | 제목: Autoway M+ | 클래스: CommunicatorMainWindowClass
-PID: 15272 | HWND: 657160 | 제목: Copilot | Microsoft Teams | 클래스: TeamsWebView
-PID: 22120 | HWND: 199808 | 제목: 위젯 | 클래스: Chrome_WidgetWin_1
-PID: 1748 | HWND: 526590 | 제목: Progress Telerik Fiddler Classic | 클래스: WindowsForms10.Window.8.app.0.bb8560_r18_ad1
-PID: 15248 | HWND: 133240 | 제목:  | 클래스: PseudoConsoleWindow
-PID: 23788 | HWND: 133224 | 제목: C:\Windows\system32\cmd.exe - python  Save_XML.py | 클래스: CASCADIA_HOSTING_WINDOW_CLASS
-PID: 13920 | HWND: 65900 | 제목: Program Manager | 클래스: Progman
-PID: 17812 | HWND: 4197062 | 제목: M | 클래스: MSCTFIME UI
-PID: 17812 | HWND: 134186 | 제목: Default IME | 클래스: IME
-PID: 17812 | HWND: 2164968 | 제목: M | 클래스: MSCTFIME UI
-PID: 17812 | HWND: 1641236 | 제목: Default IME | 클래스: IME
-PID: 13920 | HWND: 66032 | 제목: Default IME | 클래스: IME
-PID: 13920 | HWND: 66180 | 제목: Default IME | 클래스: IME
-PID: 13920 | HWND: 65890 | 제목: M | 클래스: MSCTFIME UI
-PID: 13920 | HWND: 65852 | 제목: Default IME | 클래스: IME
-PID: 12624 | HWND: 133088 | 제목: M | 클래스: MSCTFIME UI
-PID: 12624 | HWND: 133098 | 제목: Default IME | 클래스: IME
-PID: 18404 | HWND: 197910 | 제목: Default IME | 클래스: IME
-PID: 14192 | HWND: 394344 | 제목: M | 클래스: MSCTFIME UI
-PID: 14192 | HWND: 66676 | 제목: Default IME | 클래스: IME
-PID: 23788 | HWND: 1903478 | 제목: M | 클래스: MSCTFIME UI
-PID: 23788 | HWND: 919586 | 제목: Default IME | 클래스: IME
-PID: 23860 | HWND: 6032370 | 제목: Default IME | 클래스: IME
-PID: 2528 | HWND: 3148678 | 제목: M | 클래스: MSCTFIME UI
-PID: 2528 | HWND: 789558 | 제목: Default IME | 클래스: IME
-PID: 2528 | HWND: 68522 | 제목: M | 클래스: MSCTFIME UI
-PID: 2528 | HWND: 265114 | 제목: Default IME | 클래스: IME
-PID: 2528 | HWND: 789652 | 제목: M | 클래스: MSCTFIME UI
-PID: 2528 | HWND: 1182822 | 제목: Default IME | 클래스: IME
-PID: 2528 | HWND: 658302 | 제목: M | 클래스: MSCTFIME UI
-PID: 2528 | HWND: 199686 | 제목: Default IME | 클래스: IME
-PID: 2528 | HWND: 68550 | 제목: M | 클래스: MSCTFIME UI
-PID: 2528 | HWND: 68542 | 제목: Default IME | 클래스: IME
-PID: 23788 | HWND: 461856 | 제목: M | 클래스: MSCTFIME UI
-PID: 23788 | HWND: 1837776 | 제목: Default IME | 클래스: IME
-PID: 25532 | HWND: 2755432 | 제목: Default IME | 클래스: IME
-PID: 23112 | HWND: 264138 | 제목: M | 클래스: MSCTFIME UI
-PID: 23112 | HWND: 198524 | 제목: Default IME | 클래스: IME
-PID: 13920 | HWND: 263430 | 제목: M | 클래스: MSCTFIME UI
-PID: 13920 | HWND: 197850 | 제목: Default IME | 클래스: IME
-PID: 13920 | HWND: 461566 | 제목: M | 클래스: MSCTFIME UI
-PID: 13920 | HWND: 1640970 | 제목: Default IME | 클래스: IME
-PID: 4868 | HWND: 328986 | 제목: M | 클래스: MSCTFIME UI
-PID: 4868 | HWND: 328984 | 제목: Default IME | 클래스: IME
-PID: 23788 | HWND: 1772666 | 제목: M | 클래스: MSCTFIME UI
-PID: 23788 | HWND: 591900 | 제목: Default IME | 클래스: IME
-PID: 23792 | HWND: 3672968 | 제목: Default IME | 클래스: IME
-PID: 8096 | HWND: 592136 | 제목: M | 클래스: MSCTFIME UI
-PID: 8096 | HWND: 788690 | 제목: Default IME | 클래스: IME
-PID: 24188 | HWND: 2231246 | 제목: Default IME | 클래스: IME
-PID: 22120 | HWND: 1444574 | 제목: Default IME | 클래스: IME
-PID: 1804 | HWND: 396426 | 제목: Default IME | 클래스: IME
-PID: 14744 | HWND: 1313658 | 제목: Default IME | 클래스: IME
-PID: 8108 | HWND: 1969128 | 제목: Default IME | 클래스: IME
-PID: 13920 | HWND: 657980 | 제목: Default IME | 클래스: IME
-PID: 13920 | HWND: 1247700 | 제목: Default IME | 클래스: IME
-PID: 13920 | HWND: 330458 | 제목: M | 클래스: MSCTFIME UI
-PID: 1748 | HWND: 395802 | 제목: Default IME | 클래스: IME
-PID: 13920 | HWND: 329400 | 제목: M | 클래스: MSCTFIME UI
-PID: 13920 | HWND: 65936 | 제목: Default IME | 클래스: IME
-PID: 2152 | HWND: 1182346 | 제목: Default IME | 클래스: IME
-PID: 2152 | HWND: 133328 | 제목: Default IME | 클래스: IME
-PID: 13920 | HWND: 133610 | 제목: Default IME | 클래스: IME
-PID: 14476 | HWND: 66170 | 제목: M | 클래스: MSCTFIME UI
-PID: 14476 | HWND: 66162 | 제목: Default IME | 클래스: IME
-PID: 14240 | HWND: 65948 | 제목: M | 클래스: MSCTFIME UI
-PID: 14240 | HWND: 65906 | 제목: Default IME | 클래스: IME
-PID: 19400 | HWND: 133538 | 제목: Default IME | 클래스: IME
-PID: 24516 | HWND: 67642 | 제목: Default IME | 클래스: IME
-PID: 5224 | HWND: 329004 | 제목: Default IME | 클래스: IME
-PID: 10368 | HWND: 395224 | 제목: Default IME | 클래스: IME
-PID: 12624 | HWND: 198644 | 제목: Default IME | 클래스: IME
-PID: 20496 | HWND: 67518 | 제목: Default IME | 클래스: IME
-PID: 6748 | HWND: 133110 | 제목: M | 클래스: MSCTFIME UI
-PID: 6748 | HWND: 264072 | 제목: Default IME | 클래스: IME
-PID: 19492 | HWND: 67498 | 제목: Default IME | 클래스: IME
-PID: 22004 | HWND: 67448 | 제목: Default IME | 클래스: IME
-PID: 22004 | HWND: 67440 | 제목: Default IME | 클래스: IME
-PID: 22004 | HWND: 67434 | 제목: Default IME | 클래스: IME
-PID: 22004 | HWND: 460550 | 제목: Default IME | 클래스: IME
-PID: 22264 | HWND: 132668 | 제목: Default IME | 클래스: IME
-PID: 22264 | HWND: 132940 | 제목: Default IME | 클래스: IME
-PID: 15272 | HWND: 67304 | 제목: Default IME | 클래스: IME
-PID: 18564 | HWND: 1901948 | 제목: Default IME | 클래스: IME
-PID: 18564 | HWND: 67098 | 제목: Default IME | 클래스: IME
-PID: 18564 | HWND: 67086 | 제목: Default IME | 클래스: IME
-PID: 18564 | HWND: 132598 | 제목: Default IME | 클래스: IME
-PID: 13628 | HWND: 67056 | 제목: Default IME | 클래스: IME
-PID: 13676 | HWND: 460254 | 제목: Default IME | 클래스: IME
-PID: 20536 | HWND: 132514 | 제목: Default IME | 클래스: IME
-PID: 20796 | HWND: 263582 | 제목: Default IME | 클래스: IME
-PID: 20080 | HWND: 132452 | 제목: Default IME | 클래스: IME
-PID: 2912 | HWND: 132460 | 제목: Default IME | 클래스: IME
-PID: 18616 | HWND: 197946 | 제목: Default IME | 클래스: IME
-PID: 18740 | HWND: 132346 | 제목: M | 클래스: MSCTFIME UI
-PID: 18740 | HWND: 132194 | 제목: Default IME | 클래스: IME
-PID: 14560 | HWND: 66092 | 제목: M | 클래스: MSCTFIME UI
-PID: 14560 | HWND: 66078 | 제목: Default IME | 클래스: IME
-PID: 18288 | HWND: 66764 | 제목: Default IME | 클래스: IME
-PID: 18272 | HWND: 66756 | 제목: Default IME | 클래스: IME
-PID: 11432 | HWND: 197570 | 제목: Default IME | 클래스: IME
-PID: 18128 | HWND: 197296 | 제목: Default IME | 클래스: IME
-PID: 18568 | HWND: 328834 | 제목: Default IME | 클래스: IME
-PID: 17924 | HWND: 656232 | 제목: M | 클래스: MSCTFIME UI
-PID: 17924 | HWND: 132186 | 제목: Default IME | 클래스: IME
-PID: 17812 | HWND: 197556 | 제목: M | 클래스: MSCTFIME UI
-PID: 17812 | HWND: 196734 | 제목: Default IME | 클래스: IME
-PID: 17812 | HWND: 262258 | 제목: Default IME | 클래스: IME
-PID: 17380 | HWND: 132052 | 제목: Default IME | 클래스: IME
-PID: 16052 | HWND: 66302 | 제목: Default IME | 클래스: IME
-PID: 14656 | HWND: 131592 | 제목: Default IME | 클래스: IME
-PID: 13920 | HWND: 66190 | 제목: Default IME | 클래스: IME
-PID: 6704 | HWND: 66146 | 제목: Default IME | 클래스: IME
-PID: 13920 | HWND: 66136 | 제목: Default IME | 클래스: IME
-PID: 13696 | HWND: 65952 | 제목: M | 클래스: MSCTFIME UI
-PID: 13920 | HWND: 65896 | 제목: Default IME | 클래스: IME
-PID: 14240 | HWND: 65872 | 제목: Default IME | 클래스: IME
-PID: 13696 | HWND: 65824 | 제목: Default IME | 클래스: IME
-PID: 13828 | HWND: 65794 | 제목: Default IME | 클래스: IME
-PID: 13648 | HWND: 131304 | 제목: Default IME | 클래스: IME
-PID: 12048 | HWND: 65772 | 제목: Default IME | 클래스: IME
-PID: 12840 | HWND: 65760 | 제목: Default IME | 클래스: IME
-PID: 11732 | HWND: 65756 | 제목: Default IME | 클래스: IME
-PID: 2040 | HWND: 65742 | 제목: Default IME | 클래스: IME
-PID: 11896 | HWND: 65740 | 제목: Default IME | 클래스: IME
-PID: 11896 | HWND: 65732 | 제목: Default IME | 클래스: IME
-PID: 12216 | HWND: 65714 | 제목: Default IME | 클래스: IME
-PID: 11640 | HWND: 131106 | 제목: Default IME | 클래스: IME
-PID: 9684 | HWND: 65658 | 제목: Default IME | 클래스: IME
-PID: 15836 | HWND: 131788 | 제목: Default IME | 클래스: IME
-PID: 23788 | HWND: 460806 | 제목: Default IME | 클래스: IME
-PID: 23016 | HWND: 68018 | 제목: Default IME | 클래스: IME
-PID: 2152 | HWND: 198884 | 제목: M | 클래스: MSCTFIME UI
-PID: 2152 | HWND: 2820238 | 제목: Default IME | 클래스: IME
-PID: 23844 | HWND: 133324 | 제목: M | 클래스: MSCTFIME UI
-PID: 23844 | HWND: 1247366 | 제목: Default IME | 클래스: IME
-PID: 8064 | HWND: 1115484 | 제목: M | 클래스: MSCTFIME UI
-PID: 8064 | HWND: 132642 | 제목: Default IME | 클래스: IME
-PID: 13788 | HWND: 132908 | 제목: M | 클래스: MSCTFIME UI
-PID: 13788 | HWND: 132576 | 제목: Default IME | 클래스: IME
-PID: 15272 | HWND: 67362 | 제목: M | 클래스: MSCTFIME UI
-PID: 15272 | HWND: 196708 | 제목: Default IME | 클래스: IME
-PID: 23016 | HWND: 133550 | 제목: Default IME | 클래스: IME
-PID: 1748 | HWND: 330412 | 제목: M | 클래스: MSCTFIME UI
-PID: 1748 | HWND: 526536 | 제목: Default IME | 클래스: IME
-PID: 23788 | HWND: 133246 | 제목: M | 클래스: MSCTFIME UI
-PID: 23788 | HWND: 1181774 | 제목: Default IME | 클래스: IME
-PID: 5936 | HWND: 133252 | 제목: Default IME | 클래스: IME
-PID: 13920 | HWND: 65926 | 제목: M | 클래스: MSCTFIME UI
-PID: 13920 | HWND: 65808 | 제목: Default IME | 클래스: IME
 
+import psutil
+from pywinauto import Desktop
 
+pids = []
 
-C:\Users\HDS\Downloads\Xplatform_Test>python test.py
-================================================================================
-XPlatform 관련 프로세스 탐색
-================================================================================
-PID: 8096
-프로세스: XPlatform.exe
-실행 경로: C:\Program Files (x86)\TOBESOFT\XPLATFORM\9.1\XPlatform.exe
---------------------------------------------------------------------------------
+for proc in psutil.process_iter(["pid", "name"]):
+    if (proc.info["name"] or "").lower() == "xplatform.exe":
+        pids.append(proc.info["pid"])
+
+if not pids:
+    print("XPlatform이 실행되고 있지 않습니다.")
+    raise SystemExit
+
+print("XPlatform PID:", pids)
+
+for backend in ["win32", "uia"]:
+
+    print("\n" + "=" * 70)
+    print("탐색 방식:", backend)
+    print("=" * 70)
+
+    desktop = Desktop(backend=backend)
+
+    for window in desktop.windows():
+
+        try:
+            if window.element_info.process_id not in pids:
+                continue
+
+            print("\n[WINDOW]")
+            print("HWND:", window.handle)
+            print("제목:", window.window_text())
+            print("클래스:", window.class_name())
+            print("위치:", window.rectangle())
+            print("표시 여부:", window.is_visible())
+
+            controls = window.descendants()
+
+            print("하위 컨트롤 수:", len(controls))
+
+            for control in controls:
+                try:
+                    print(
+                        "  이름:", control.window_text(),
+                        "| 클래스:", control.class_name(),
+                        "| 유형:", control.element_info.control_type
+                    )
+                except Exception:
+                    continue
+
+        except Exception as e:
+            print("탐색 오류:", e)
+
+print("\n탐색 완료")
+input("Enter를 누르면 종료됩니다.")
