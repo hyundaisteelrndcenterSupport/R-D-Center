@@ -1,4 +1,4 @@
-HTTP Status: 200
-Content-Type: text/xml;charset=UTF-8
-ErrorCode: -999999999
-ErrorMsg: Request argument[ fsp_action ] is not found.
+body = b'''<?xml version="1.0" encoding="utf-8"?>
+<Root><Parameters>
+<Parameter id="fsp_action" type="STRING">xDefaultActionShe</Parameter>
+</Parameters></Root>'''
