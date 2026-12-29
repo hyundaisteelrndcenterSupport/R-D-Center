@@ -394,3 +394,14 @@ PID: 23788 | HWND: 1181774 | 제목: Default IME | 클래스: IME
 PID: 5936 | HWND: 133252 | 제목: Default IME | 클래스: IME
 PID: 13920 | HWND: 65926 | 제목: M | 클래스: MSCTFIME UI
 PID: 13920 | HWND: 65808 | 제목: Default IME | 클래스: IME
+
+
+
+C:\Users\HDS\Downloads\Xplatform_Test>python test.py
+================================================================================
+XPlatform 관련 프로세스 탐색
+================================================================================
+PID: 8096
+프로세스: XPlatform.exe
+실행 경로: C:\Program Files (x86)\TOBESOFT\XPLATFORM\9.1\XPlatform.exe
+--------------------------------------------------------------------------------
