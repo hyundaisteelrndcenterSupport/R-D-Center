@@ -1,0 +1,3 @@
+usage: Monthly_Collector.py [-h] (--url URL | --file FILE)
+                            [--template TEMPLATE] [--db DB] [--hourly]
+Monthly_Collector.py: error: one of the arguments --url --file is required
