@@ -1,0 +1,23 @@
+// Insert INSIDE the existing OnBeforeResponse(oSession: Session) function.
+// This rule reads only the matching response already visible in Fiddler Classic.
+// It never sends or edits a request and does not change the response.
+if (oSession.HostnameIs("gqms.hyundai-steel.com") &&
+    oSession.PathAndQuery == "/XMain" && oSession.HTTPMethodIs("POST") &&
+    oSession.responseCode == 200) {
+    try {
+        var sqBody: String = oSession.GetResponseBodyAsString();
+        if (sqBody.IndexOf("she/hp/hp7101:HP7101M_S_01") >= 0 &&
+            sqBody.IndexOf("ds_List") >= 0 &&
+            sqBody.IndexOf("LOC_VENTILA_ID") >= 0 &&
+            sqBody.IndexOf("JSESSIONID") < 0) {
+            var sqDir: String = "C:\\SafetyQuest\\incoming";
+            System.IO.Directory.CreateDirectory(sqDir);
+            var sqId: String = System.Guid.NewGuid().ToString("N");
+            var sqBase: String = System.IO.Path.Combine(sqDir, "ventilation_" + sqId);
+            System.IO.File.WriteAllText(sqBase + ".part", sqBody, new System.Text.UTF8Encoding(false));
+            System.IO.File.Move(sqBase + ".part", sqBase + ".xml");
+        }
+    } catch (sqError) {
+        FiddlerApplication.Log.LogString("SafetyQuest XML save failed: " + sqError);
+    }
+}
