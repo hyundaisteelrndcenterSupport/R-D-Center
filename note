@@ -1,4 +1,150 @@
-body = b'''<?xml version="1.0" encoding="utf-8"?>
-<Root><Parameters>
-<Parameter id="fsp_action" type="STRING">xDefaultActionShe</Parameter>
-</Parameters></Root>'''
+POST http://gqms.hyundai-steel.com/XMain HTTP/1.1
+Host: gqms.hyundai-steel.com
+Accept: */*
+Accept-Encoding: gzip, deflate
+Cache-Control: no-cache
+Content-Type: text/xml; charset=UTF-8
+Referer: https://gqms.hyundai-steel.com/xp/she_frame_new/frm_Login_new.xfdl
+User-Agent: XPLATFORM/9.1 (compatible; Mozilla/4.0; MSIE7.0; Device=Win64; OS=Professional; Screen=1920*1080*16M)
+Cookie: JSESSIONID=; gv_para1=; gv_para2=; gv_para3=; SCOUTER=z7atj8k9oivtks; Max-Age=2147483647;
+Content-Length: 2747
+Connection: Keep-Alive
+Pragma: no-cache
+
+<?xml version="1.0" encoding="utf-8"?>
+<Root>
+	<Parameters>
+		<Parameter id="JSESSIONID" type="STRING"></Parameter>
+		<Parameter id="gv_para1" type="STRING"></Parameter>
+		<Parameter id="gv_para2" type="STRING"></Parameter>
+		<Parameter id="gv_para3" type="STRING"></Parameter>
+		<Parameter id="SCOUTER" type="STRING">z7atj8k9oivtks</Parameter>
+		<Parameter id="Max-Age" type="STRING">2147483647</Parameter>
+		<Parameter id="fsp_action" type="STRING">LoginSheAction</Parameter>
+		<Parameter id="fsp_cmd" type="STRING">getUser</Parameter>
+		<Parameter id="GV_USER_ID" type="STRING">undefined</Parameter>
+		<Parameter id="GV_CORP" type="STRING">HS</Parameter>
+		<Parameter id="fsp_logId" type="STRING">ALL_10.216.154.37</Parameter>
+		<Parameter id="arg_ID" type="STRING">2022032</Parameter>
+		<Parameter id="arg_PASS" type="STRING">@rovks4qns</Parameter>
+		<Parameter id="arg_SSO" type="STRING">0</Parameter>
+		<Parameter id="arg_QueryId" type="STRING">she/cm/frame/frm_login:frm_login_S01</Parameter>
+	</Parameters>
+	<Dataset id="fsp_ds_cmd">
+		<ColumnInfo>
+			<Column id="TX_NAME" type="STRING" size="100"/>
+			<Column id="TYPE" type="STRING" size="10"/>
+			<Column id="SQL_ID" type="STRING" size="200"/>
+			<Column id="KEY_SQL_ID" type="STRING" size="200"/>
+			<Column id="KEY_INCREMENT" type="INT" size="10"/>
+			<Column id="CALLBACK_SQL_ID" type="STRING" size="200"/>
+			<Column id="INSERT_SQL_ID" type="STRING" size="200"/>
+			<Column id="UPDATE_SQL_ID" type="STRING" size="200"/>
+			<Column id="DELETE_SQL_ID" type="STRING" size="200"/>
+			<Column id="SAVE_FLAG_COLUMN" type="STRING" size="200"/>
+			<Column id="USE_INPUT" type="STRING" size="1"/>
+			<Column id="USE_ORDER" type="STRING" size="1"/>
+			<Column id="KEY_ZERO_LEN" type="INT" size="10"/>
+			<Column id="BIZ_NAME" type="STRING" size="100"/>
+			<Column id="PAGE_NO" type="INT" size="10"/>
+			<Column id="PAGE_SIZE" type="INT" size="10"/>
+			<Column id="READ_ALL" type="STRING" size="1"/>
+			<Column id="EXEC_TYPE" type="STRING" size="2"/>
+			<Column id="EXEC" type="STRING" size="1"/>
+			<Column id="FAIL" type="STRING" size="1"/>
+			<Column id="FAIL_MSG" type="STRING" size="200"/>
+			<Column id="EXEC_CNT" type="INT" size="1"/>
+			<Column id="MSG" type="STRING" size="200"/>
+		</ColumnInfo>
+		<Rows>
+			<Row>
+				<Col id="TYPE">N</Col>
+				<Col id="SQL_ID">she/cm/frame/frm_login:frm_login_S01</Col>
+				<Col id="KEY_SQL_ID"/>
+				<Col id="KEY_INCREMENT">0</Col>
+				<Col id="CALLBACK_SQL_ID"/>
+				<Col id="INSERT_SQL_ID"/>
+				<Col id="UPDATE_SQL_ID"/>
+				<Col id="DELETE_SQL_ID"/>
+				<Col id="KEY_ZERO_LEN">0</Col>
+				<Col id="BIZ_NAME"/>
+				<Col id="EXEC_TYPE">B</Col>
+			</Row>
+		</Rows>
+	</Dataset>
+</Root>
+
+HTTP/1.1 200 200
+Date: Tue, 29 Dec 2026 22:54:05 GMT
+Server: Apache
+Access-Control-Allow-Methods: POST,GET,OPTIONS,DELETE
+Access-Control-Max-Age: 3600
+Access-Control-Allow-Headers: x-requested-with
+Access-Control-Allow-Origin: 
+Set-Cookie: JSESSIONID=8E54E5BE570D7E52BA85781D52608005.worker_A; Path=/; HttpOnly
+Keep-Alive: timeout=5, max=100
+Connection: Keep-Alive
+Content-Type: text/xml;charset=UTF-8
+Content-Length: 2254
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Root xmlns="http://www.tobesoft.com/platform/dataset" ver="5000">
+	<Parameters/>
+	<Dataset id="ds_list">
+		<ColumnInfo>
+			<Column id="USERID" type="string" size="256"/>
+			<Column id="USERNM" type="string" size="80"/>
+			<Column id="NAME_E" type="string" size="30"/>
+			<Column id="DEPTCD" type="string" size="20"/>
+			<Column id="DEPTNM" type="string" size="100"/>
+			<Column id="POST_CD" type="string" size="20"/>
+			<Column id="POST_NM" type="string" size="100"/>
+			<Column id="JOBGRADE_CD" type="string" size="20"/>
+			<Column id="E_MAIL_ID" type="string" size="256"/>
+			<Column id="ACL_GRP_CD" type="string" size="200"/>
+			<Column id="CURR_DATE" type="string" size="14"/>
+			<Column id="COMP_CODE" type="string" size="3"/>
+			<Column id="STL_COMP_CD" type="string" size="3"/>
+			<Column id="MSG" type="string" size="49"/>
+			<Column id="BON_BU" type="string" size="30"/>
+			<Column id="BON_BU_NM" type="string" size="100"/>
+			<Column id="SAUP_BU" type="string" size="30"/>
+			<Column id="SAUP_BU_NM" type="string" size="100"/>
+			<Column id="SAUP_SIL" type="string" size="30"/>
+			<Column id="SAUP_SIL_NM" type="string" size="100"/>
+		</ColumnInfo>
+		<Rows>
+			<Row>
+				<Col id="USERID">2022032</Col>
+				<Col id="USERNM">이승우</Col>
+				<Col id="DEPTCD">50000320</Col>
+				<Col id="DEPTNM">R&amp;D안전인프라팀</Col>
+				<Col id="POST_CD">TITLE255</Col>
+				<Col id="POST_NM">매니저</Col>
+				<Col id="JOBGRADE_CD">ROLE170</Col>
+				<Col id="E_MAIL_ID">1mssw@hyundai-steel.com</Col>
+				<Col id="ACL_GRP_CD">PRIV_TEST</Col>
+				<Col id="CURR_DATE">20261230075405</Col>
+				<Col id="COMP_CODE">DJ</Col>
+				<Col id="STL_COMP_CD">DJ</Col>
+				<Col id="BON_BU">0257</Col>
+				<Col id="BON_BU_NM">연구개발본부</Col>
+				<Col id="SAUP_BU">0257</Col>
+				<Col id="SAUP_BU_NM">연구개발본부</Col>
+				<Col id="SAUP_SIL">0916</Col>
+				<Col id="SAUP_SIL_NM">R&amp;D기획실</Col>
+			</Row>
+		</Rows>
+	</Dataset>
+	<Dataset id="dsGrobalValues">
+		<ColumnInfo>
+			<Column id="gv_ServerType" type="string" size="32"/>
+		</ColumnInfo>
+		<Rows>
+			<Row>
+				<Col id="gv_ServerType">PRD</Col>
+			</Row>
+		</Rows>
+	</Dataset>
+</Root>
+
