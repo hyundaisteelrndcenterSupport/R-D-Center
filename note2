@@ -1,9 +1,31 @@
-C:\SafetyQuest\data\ventilation>python Monthly_Collector.py --file "C:\SafetyQuest\data\ventilation\ventilation.XML"
-수집 실패: 응답에 조회월 이외의 데이터가 있습니다.
-Traceback (most recent call last):
-  File "C:\SafetyQuest\data\ventilation\Monthly_Collector.py", line 131, in main
-    count, sites = import_month(file, month, opt.db)
-                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
-  File "C:\SafetyQuest\data\ventilation\Monthly_Collector.py", line 76, in import_month
-    raise ValueError('응답에 조회월 이외의 데이터가 있습니다.')
-ValueError: 응답에 조회월 이외의 데이터가 있습니다.
+
+import urllib.request
+import urllib.error
+import traceback
+
+URL = "https://example.com"
+
+print("=" * 60)
+print("Python HTTPS 통신 테스트")
+print("=" * 60)
+
+try:
+    req = urllib.request.Request(
+        URL,
+        method="GET"
+    )
+
+    with urllib.request.urlopen(req, timeout=15) as response:
+        print("통신 성공")
+        print("HTTP Status:", response.status)
+        print("Content-Type:", response.headers.get("Content-Type"))
+        print("응답 크기:", len(response.read()), "bytes")
+
+except urllib.error.HTTPError as e:
+    print("HTTP 오류:", e.code)
+    print("서버 응답 수신 성공")
+
+except Exception:
+    traceback.print_exc()
+
+print("\n테스트 종료")
