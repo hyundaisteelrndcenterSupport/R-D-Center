@@ -1,2 +1,5 @@
-message = result.find('.//{*}Parameter[@id="ErrorMsg"]')
-print("ErrorMsg:", message.text if message is not None else "없음")
+HTTP Status: 200
+ErrorCode: -999999999
+ErrorMsg: None
+본인 계정의 로그인 응답: False
+세션 쿠키 발급: False
