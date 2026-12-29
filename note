@@ -1,20 +1,20 @@
-
-from pywinauto import Desktop
-
-print("실행 중인 프로그램 탐색 시작")
-print("=" * 50)
-
-for window in Desktop(backend="uia").windows():
-    try:
-        print(
-            f"PID: {window.element_info.process_id} | "
-            f"제목: {window.window_text()} | "
-            f"클래스: {window.class_name()}"
-        )
-    except Exception:
-        continue
-
-print("=" * 50)
-print("탐색 완료")
-
-input("Enter를 누르면 종료됩니다.")
+==================================================
+PID: 17812 | 제목: SCREENSAFER | 클래스: SCREENSAFER
+PID: 17812 | 제목: SCREENSAFER | 클래스: SCREENSAFER
+PID: 13920 | 제목: 작업 표시줄 | 클래스: Shell_TrayWnd
+PID: 13920 | 제목:  | 클래스: Shell_SecondaryTrayWnd
+PID: 23788 | 제목: C:\Windows\system32\cmd.exe - python  test.py | 클래스: CASCADIA_HOSTING_WINDOW_CLASS
+PID: 13920 | 제목: Xplatform_Test - 파일 탐색기 | 클래스: CabinetWClass
+PID: 2528 | 제목: Fiddler_Classic_Rule_Original.txt - 메모장 | 클래스: Notepad
+PID: 23112 | 제목: R-D-Center/note at main · hyundaisteelrndcenterSupport/R-D-Center - Chrome | 클래스: Chrome_WidgetWin_1
+PID: 8096 | 제목:  | 클래스: CyWindowClass
+PID: 13920 | 제목: 오래 있긴 했지.txt 속성 | 클래스: #32770
+PID: 1748 | 제목: Progress Telerik Fiddler Classic | 클래스: WindowsForms10.Window.8.app.0.bb8560_r18_ad1
+PID: 13920 | 제목: ventilation - 파일 탐색기 | 클래스: CabinetWClass
+PID: 23788 | 제목: C:\Windows\system32\cmd.exe - python  Save_XML.py | 클래스: CASCADIA_HOSTING_WINDOW_CLASS
+PID: 23844 | 제목: 설정 | 클래스: ApplicationFrameWindow
+PID: 8064 | 제목: Autoway M+ | 클래스: CommunicatorMainWindowClass
+PID: 15272 | 제목: Copilot | Microsoft Teams | 클래스: TeamsWebView
+PID: 4868 | 제목: 메일 외 페이지 1개 - 회사 - Microsoft​ Edge | 클래스: Chrome_WidgetWin_1
+PID: 13920 | 제목: Program Manager | 클래스: Progman
+==================================================
