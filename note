@@ -1,55 +1,6 @@
-import urllib.error
-import urllib.request
-import xml.etree.ElementTree as ET
-
-URL = "https://gqms.hyundai-steel.com/XMain"
-
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
-
-body = ET.tostring(
-    ET.fromstring("""\
-<Root>
-  <Parameters>
-    <Parameter id="fsp_action" type="STRING">LoginSheAction</Parameter>
-    <Parameter id="fsp_cmd" type="STRING">getUser</Parameter>
-    <Parameter id="arg_SSO" type="STRING">0</Parameter>
-  </Parameters>
-</Root>"""),
-    encoding="utf-8",
-    xml_declaration=True,
-)
-
-opener = urllib.request.build_opener(NoRedirect())
-request = urllib.request.Request(
-    URL,
-    data=body,
-    headers={"Content-Type": "text/xml; charset=UTF-8"},
-    method="POST",
-)
-
-try:
-    with opener.open(request, timeout=15) as response:
-        status = response.status
-        headers = response.headers
-        data = response.read(65536)
-except urllib.error.HTTPError as error:
-    status = error.code
-    headers = error.headers
-    data = error.read(65536)
-except Exception as error:
-    print("연결 오류:", type(error).__name__, str(error))
-    raise SystemExit
-
-print("HTTP Status:", status)
-print("Content-Type:", headers.get("Content-Type"))
-print("리다이렉트 존재:", bool(headers.get("Location")))
-
-try:
-    root = ET.fromstring(data)
-    for name in ("ErrorCode", "ErrorMsg"):
-        node = root.find(f'.//{{*}}Parameter[@id="{name}"]')
-        print(name + ":", node.text if node is not None else "없음")
-except ET.ParseError:
-    print("XML 응답: 아니요")
+사번
+비밀번호
+HTTP Status: 200
+ErrorCode: -999999999
+본인 계정의 로그인 응답: False
+세션 쿠키 발급: False
