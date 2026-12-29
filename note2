@@ -1,1 +1,5 @@
-C:\Users\HDS\AppData\Local\Python\pythoncore-3.15-64\python.exe: can't open file 'C:\\Users\\HDS\\Downloads\\Xplatform_Test\\Test_Xpain_HTTP_Login_Route.py': [Errno 2] No such file or directory
+HTTP Status: 200
+Content-Type: text/xml;charset=UTF-8
+리다이렉트 존재: False
+ErrorCode: -999999999
+ErrorMsg: None
