@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root>
+  <Parameters>
+    <Parameter id="fsp_action" type="STRING">xDefaultActionShe</Parameter>
+    <Parameter id="fsp_cmd" type="STRING">execute</Parameter>
+    <Parameter id="GV_CORP" type="STRING">HS</Parameter>
+    <Parameter id="arg_FROM_DATE" type="STRING"/>
+    <Parameter id="arg_TO_DATE" type="STRING"/>
+  </Parameters>
+  <Dataset id="ds_cond"><ColumnInfo>
+    <Column id="COMP_CODE" type="STRING" size="256"/>
+    <Column id="WRT_DEPTNM" type="STRING" size="256"/>
+    <Column id="WRT_DEPTCD" type="STRING" size="256"/>
+    <Column id="FROM_DATE" type="STRING" size="256"/>
+    <Column id="TO_DATE" type="STRING" size="256"/>
+  </ColumnInfo><Rows><Row>
+    <Col id="COMP_CODE"/><Col id="FROM_DATE"/><Col id="TO_DATE"/>
+  </Row></Rows></Dataset>
+  <Dataset id="fsp_ds_cmd"><ColumnInfo>
+    <Column id="TYPE" type="STRING" size="10"/>
+    <Column id="SQL_ID" type="STRING" size="200"/>
+    <Column id="EXEC_TYPE" type="STRING" size="2"/>
+  </ColumnInfo><Rows><Row>
+    <Col id="TYPE">N</Col><Col id="SQL_ID">she/hp/hp7101:HP7101M_S_01</Col><Col id="EXEC_TYPE">B</Col>
+  </Row></Rows></Dataset>
+</Root>
