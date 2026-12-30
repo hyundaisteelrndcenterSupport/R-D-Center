@@ -1,76 +1,8 @@
-로그인 화면 HTTP Status: 200
-초기 SCOUTER 쿠키: True
-초기 JSESSIONID 쿠키: False
-
-=== 요청 구조 확인 ===
-URL: https://gqms.hyundai-steel.com/XMain
-Method: POST
-Content-Type: text/xml; charset=UTF-8
-Referer: https://gqms.hyundai-steel.com/xp/she_frame_new/frm_Login_new.xfdl
-User-Agent 설정: Python-urllib/3.15
-전송 예정 쿠키 이름: ['SCOUTER']
-
-=== 값을 가린 XML ===
-<Root>
-  <Parameters>
-    <Parameter id="JSESSIONID" type="STRING" />
-    <Parameter id="gv_para1" type="STRING" />
-    <Parameter id="gv_para2" type="STRING" />
-    <Parameter id="gv_para3" type="STRING" />
-    <Parameter id="SCOUTER" type="STRING">[가림]</Parameter>
-    <Parameter id="Max-Age" type="STRING">[가림]</Parameter>
-    <Parameter id="fsp_action" type="STRING">LoginSheAction</Parameter>
-    <Parameter id="fsp_cmd" type="STRING">getUser</Parameter>
-    <Parameter id="GV_USER_ID" type="STRING">[가림]</Parameter>
-    <Parameter id="GV_CORP" type="STRING">HS</Parameter>
-    <Parameter id="fsp_logId" type="STRING">[가림]</Parameter>
-    <Parameter id="arg_ID" type="STRING">[가림]</Parameter>
-    <Parameter id="arg_PASS" type="STRING">[가림]</Parameter>
-    <Parameter id="arg_SSO" type="STRING">0</Parameter>
-    <Parameter id="arg_QueryId" type="STRING">she/cm/frame/frm_login:frm_login_S01</Parameter>
-  </Parameters>
-  <Dataset id="fsp_ds_cmd">
-    <ColumnInfo>
-      <Column id="TX_NAME" type="STRING" size="100" />
-      <Column id="TYPE" type="STRING" size="10" />
-      <Column id="SQL_ID" type="STRING" size="200" />
-      <Column id="KEY_SQL_ID" type="STRING" size="200" />
-      <Column id="KEY_INCREMENT" type="INT" size="10" />
-      <Column id="CALLBACK_SQL_ID" type="STRING" size="200" />
-      <Column id="INSERT_SQL_ID" type="STRING" size="200" />
-      <Column id="UPDATE_SQL_ID" type="STRING" size="200" />
-      <Column id="DELETE_SQL_ID" type="STRING" size="200" />
-      <Column id="SAVE_FLAG_COLUMN" type="STRING" size="200" />
-      <Column id="USE_INPUT" type="STRING" size="1" />
-      <Column id="USE_ORDER" type="STRING" size="1" />
-      <Column id="KEY_ZERO_LEN" type="INT" size="10" />
-      <Column id="BIZ_NAME" type="STRING" size="100" />
-      <Column id="PAGE_NO" type="INT" size="10" />
-      <Column id="PAGE_SIZE" type="INT" size="10" />
-      <Column id="READ_ALL" type="STRING" size="1" />
-      <Column id="EXEC_TYPE" type="STRING" size="2" />
-      <Column id="EXEC" type="STRING" size="1" />
-      <Column id="FAIL" type="STRING" size="1" />
-      <Column id="FAIL_MSG" type="STRING" size="200" />
-      <Column id="EXEC_CNT" type="INT" size="1" />
-      <Column id="MSG" type="STRING" size="200" />
-    </ColumnInfo>
-    <Rows>
-      <Row>
-        <Col id="TYPE">N</Col>
-        <Col id="SQL_ID">she/cm/frame/frm_login:frm_login_S01</Col>
-        <Col id="KEY_SQL_ID" />
-        <Col id="KEY_INCREMENT">0</Col>
-        <Col id="CALLBACK_SQL_ID" />
-        <Col id="INSERT_SQL_ID" />
-        <Col id="UPDATE_SQL_ID" />
-        <Col id="DELETE_SQL_ID" />
-        <Col id="KEY_ZERO_LEN">0</Col>
-        <Col id="BIZ_NAME" />
-        <Col id="EXEC_TYPE">B</Col>
-      </Row>
-    </Rows>
-  </Dataset>
-</Root>
-
-진단 종료: 로그인 POST는 전송하지 않았습니다.
+headers={
+    "Content-Type": "text/xml; charset=UTF-8",
+    "Referer": LOGIN_PAGE,
+    "User-Agent": (
+        "XPLATFORM/9.1 (compatible; Mozilla/4.0; MSIE7.0; "
+        "Device=Win64; OS=Professional; Screen=1920*1080*16M)"
+    ),
+},
