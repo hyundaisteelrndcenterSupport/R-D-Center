@@ -1,8 +1,4 @@
-headers={
-    "Content-Type": "text/xml; charset=UTF-8",
-    "Referer": LOGIN_PAGE,
-    "User-Agent": (
-        "XPLATFORM/9.1 (compatible; Mozilla/4.0; MSIE7.0; "
-        "Device=Win64; OS=Professional; Screen=1920*1080*16M)"
-    ),
-},
+        "Cookie": (
+            "JSESSIONID=; gv_para1=; gv_para2=; gv_para3=; "
+            f"SCOUTER={scouter}; Max-Age=2147483647;"
+        ),
