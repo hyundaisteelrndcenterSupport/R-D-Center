@@ -1,1 +1,40 @@
-print("Set-Cookie 이름:", [x.split("=", 1)[0].strip() for x in response.headers.get_all("Set-Cookie", [])])
+import http.cookiejar
+import urllib.error
+import urllib.request
+
+BASE = "https://gqms.hyundai-steel.com"
+URLS = [
+    BASE + "/xp/she_frame_new/frm_Login_new.xfdl",
+    BASE + "/XMain",
+]
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+jar = http.cookiejar.CookieJar()
+opener = urllib.request.build_opener(
+    urllib.request.HTTPCookieProcessor(jar),
+    NoRedirect(),
+)
+
+for url in URLS:
+    print("\n경로:", url.removeprefix(BASE))
+    try:
+        with opener.open(url, timeout=15) as response:
+            status = response.status
+            headers = response.headers
+    except urllib.error.HTTPError as error:
+        status = error.code
+        headers = error.headers
+    except Exception as error:
+        print("연결 오류:", type(error).__name__, str(error))
+        continue
+
+    set_cookie_names = [
+        header.split("=", 1)[0].strip()
+        for header in headers.get_all("Set-Cookie", [])
+    ]
+    print("HTTP Status:", status)
+    print("Set-Cookie 이름:", set_cookie_names)
+    print("Python이 보유한 쿠키 이름:", sorted({cookie.name for cookie in jar}))
