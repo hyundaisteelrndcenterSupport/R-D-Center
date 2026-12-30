@@ -1,5 +1,253 @@
-C:\SafetyQuest\data\ventilation>python collect_aed.py --year 2026 --db "C:\SafetyQuest\data\aed\AED.db"
-AED DJ 2026: 72개 팀 행 검증·XML 저장·DB 반영 성공
-XML: C:\SafetyQuest\data\ventilation\collected\aed\aed_DJ_2026_ca2630bf45e7480b8e6475077e2d5a44.xml
-DB: C:\SafetyQuest\data\aed\AED.db
-연도는 조회 요청 기준입니다. 응답 자체에 연도 컬럼은 없습니다.
+리퀘스트 RAW
+
+POST http://gqms.hyundai-steel.com/XMain HTTP/1.1
+Host: gqms.hyundai-steel.com
+Accept: */*
+Accept-Encoding: gzip, deflate
+Cache-Control: no-cache
+Content-Type: text/xml; charset=UTF-8
+Referer: https://gqms.hyundai-steel.com/xp/she_hp/HP7103M.xfdl
+User-Agent: XPLATFORM/9.1 (compatible; Mozilla/4.0; MSIE7.0; Device=Win64; OS=Professional; Screen=1920*1080*16M)
+Cookie: JSESSIONID=가림; gv_para1=; gv_para2=; gv_para3=; SCOUTER=가림; Max-Age=2147483647; HttpOnly=;
+Content-Length: 3181
+Connection: Keep-Alive
+Pragma: no-cache
+
+<?xml version="1.0" encoding="utf-8"?>
+<Root>
+	<Parameters>
+		<Parameter id="JSESSIONID" type="STRING">3CC2520E0BC2C22D21A36ABE9C92D36B.worker_A</Parameter>
+		<Parameter id="gv_para1" type="STRING"></Parameter>
+		<Parameter id="gv_para2" type="STRING"></Parameter>
+		<Parameter id="gv_para3" type="STRING"></Parameter>
+		<Parameter id="SCOUTER" type="STRING">x3sdkm5r1ncm60</Parameter>
+		<Parameter id="Max-Age" type="STRING">2147483647</Parameter>
+		<Parameter id="HttpOnly" type="STRING"></Parameter>
+		<Parameter id="fsp_action" type="STRING">xDefaultActionShe</Parameter>
+		<Parameter id="fsp_cmd" type="STRING">execute</Parameter>
+		<Parameter id="GV_USER_ID" type="STRING">2022032</Parameter>
+		<Parameter id="GV_CORP" type="STRING">HS</Parameter>
+		<Parameter id="fsp_logId" type="STRING">ALL_10.216.154.37</Parameter>
+		<Parameter id="arg_FROM_DATE" type="STRING">202601</Parameter>
+		<Parameter id="arg_TO_DATE" type="STRING">202612</Parameter>
+	</Parameters>
+	<Dataset id="ds_cond">
+		<ColumnInfo>
+			<Column id="COMP_CODE" type="STRING" size="256"/>
+			<Column id="WRT_DEPTNM" type="STRING" size="256"/>
+			<Column id="WRT_DEPTCD" type="STRING" size="256"/>
+			<Column id="FROM_DATE" type="STRING" size="256"/>
+			<Column id="TO_DATE" type="STRING" size="256"/>
+		</ColumnInfo>
+		<Rows>
+			<Row>
+				<Col id="COMP_CODE">DJ</Col>
+				<Col id="FROM_DATE">202601</Col>
+				<Col id="TO_DATE">202612</Col>
+			</Row>
+		</Rows>
+	</Dataset>
+	<Dataset id="fsp_ds_cmd">
+		<ColumnInfo>
+			<Column id="TX_NAME" type="STRING" size="100"/>
+			<Column id="TYPE" type="STRING" size="10"/>
+			<Column id="SQL_ID" type="STRING" size="200"/>
+			<Column id="KEY_SQL_ID" type="STRING" size="200"/>
+			<Column id="KEY_INCREMENT" type="INT" size="10"/>
+			<Column id="CALLBACK_SQL_ID" type="STRING" size="200"/>
+			<Column id="INSERT_SQL_ID" type="STRING" size="200"/>
+			<Column id="UPDATE_SQL_ID" type="STRING" size="200"/>
+			<Column id="DELETE_SQL_ID" type="STRING" size="200"/>
+			<Column id="SAVE_FLAG_COLUMN" type="STRING" size="200"/>
+			<Column id="USE_INPUT" type="STRING" size="1"/>
+			<Column id="USE_ORDER" type="STRING" size="1"/>
+			<Column id="KEY_ZERO_LEN" type="INT" size="10"/>
+			<Column id="BIZ_NAME" type="STRING" size="100"/>
+			<Column id="PAGE_NO" type="INT" size="10"/>
+			<Column id="PAGE_SIZE" type="INT" size="10"/>
+			<Column id="READ_ALL" type="STRING" size="1"/>
+			<Column id="EXEC_TYPE" type="STRING" size="2"/>
+			<Column id="EXEC" type="STRING" size="1"/>
+			<Column id="FAIL" type="STRING" size="1"/>
+			<Column id="FAIL_MSG" type="STRING" size="200"/>
+			<Column id="EXEC_CNT" type="INT" size="1"/>
+			<Column id="MSG" type="STRING" size="200"/>
+		</ColumnInfo>
+		<Rows>
+			<Row>
+				<Col id="TYPE">N</Col>
+				<Col id="SQL_ID">she/hp/hp7101:HP7103M_S_01</Col>
+				<Col id="KEY_SQL_ID"/>
+				<Col id="KEY_INCREMENT">0</Col>
+				<Col id="CALLBACK_SQL_ID"/>
+				<Col id="INSERT_SQL_ID"/>
+				<Col id="UPDATE_SQL_ID"/>
+				<Col id="DELETE_SQL_ID"/>
+				<Col id="KEY_ZERO_LEN">0</Col>
+				<Col id="BIZ_NAME"/>
+				<Col id="EXEC_TYPE">B</Col>
+			</Row>
+		</Rows>
+	</Dataset>
+</Root>
+
+리스판스 RAW
+
+HTTP/1.1 200 200
+Date: Wed, 30 Dec 2026 06:15:53 GMT
+Server: Apache
+Access-Control-Allow-Methods: POST,GET,OPTIONS,DELETE
+Access-Control-Max-Age: 3600
+Access-Control-Allow-Headers: x-requested-with
+Access-Control-Allow-Origin: 
+Keep-Alive: timeout=5, max=97
+Connection: Keep-Alive
+Content-Type: text/xml;charset=UTF-8
+Content-Length: 535312
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Root xmlns="http://www.tobesoft.com/platform/dataset" ver="5000">
+	<Parameters>
+		<Parameter id="ErrorCode" type="int">0</Parameter>
+		<Parameter id="ErrorMsg" type="string">ok</Parameter>
+	</Parameters>
+	<Dataset id="ds_List">
+		<ColumnInfo>
+			<Column id="LOC_VENTILA_ID" type="bigdecimal" size="45"/>
+			<Column id="GUBUN" type="string" size="3"/>
+			<Column id="VENTILA_DATE" type="string" size="6"/>
+			<Column id="COMP_CODE" type="string" size="3"/>
+			<Column id="WRT_DEPTNM" type="string" size="20"/>
+			<Column id="WRT_DEPTCD" type="string" size="20"/>
+			<Column id="WRT_EMP_NM" type="string" size="20"/>
+			<Column id="WRT_EMP_CD" type="string" size="20"/>
+			<Column id="VEN_ITEM04" type="string" size="10"/>
+			<Column id="VEN_ITEM05" type="string" size="10"/>
+			<Column id="VEN_ITEM06" type="string" size="10"/>
+			<Column id="VEN_ITEM07" type="string" size="10"/>
+			<Column id="VEN_ITEM08" type="string" size="10"/>
+			<Column id="VEN_ITEM09" type="string" size="10"/>
+			<Column id="VEN_ITEM10" type="string" size="10"/>
+			<Column id="VEN_ITEM11" type="string" size="10"/>
+			<Column id="VEN_ITEM12" type="string" size="10"/>
+			<Column id="VEN_ITEM13" type="string" size="10"/>
+			<Column id="VEN_ITEM14" type="string" size="10"/>
+			<Column id="VEN_ITEM15" type="string" size="10"/>
+			<Column id="VEN_ITEM16" type="string" size="10"/>
+			<Column id="VEN_ITEM17" type="string" size="10"/>
+			<Column id="VEN_ITEM18" type="string" size="10"/>
+			<Column id="VEN_ITEM19" type="string" size="10"/>
+			<Column id="VEN_ITEM20" type="string" size="10"/>
+			<Column id="VEN_ITEM21" type="string" size="10"/>
+			<Column id="VEN_ITEM22" type="string" size="10"/>
+			<Column id="VEN_ITEM23" type="string" size="10"/>
+			<Column id="VEN_ITEM24" type="string" size="10"/>
+			<Column id="VEN_ITEM25" type="string" size="10"/>
+			<Column id="VEN_ITEM26" type="string" size="10"/>
+			<Column id="VEN_ITEM27" type="string" size="10"/>
+			<Column id="VEN_ITEM28" type="string" size="10"/>
+			<Column id="VEN_ITEM29" type="string" size="10"/>
+			<Column id="VEN_ITEM30" type="string" size="10"/>
+			<Column id="VEN_ITEM31" type="string" size="10"/>
+			<Column id="VEN_ITEM32" type="string" size="10"/>
+			<Column id="VEN_ITEM33" type="string" size="10"/>
+			<Column id="VEN_ITEM34" type="string" size="10"/>
+			<Column id="VEN_ITEM35" type="string" size="10"/>
+			<Column id="VEN_ITEM36" type="string" size="10"/>
+			<Column id="VEN_ITEM37" type="string" size="10"/>
+			<Column id="VEN_ITEM38" type="string" size="10"/>
+			<Column id="VEN_ITEM39" type="string" size="10"/>
+			<Column id="VEN_ITEM40" type="string" size="10"/>
+			<Column id="FILE_NAME" type="string" size="200"/>
+		</ColumnInfo>
+		<Rows>
+			<Row>
+				<Col id="LOC_VENTILA_ID">10397</Col>
+				<Col id="GUBUN">102</Col>
+				<Col id="VENTILA_DATE">202601</Col>
+				<Col id="COMP_CODE">DJ</Col>
+				<Col id="WRT_DEPTNM">연주정비팀</Col>
+				<Col id="WRT_DEPTCD">16365</Col>
+				<Col id="WRT_EMP_NM">임한샘</Col>
+				<Col id="WRT_EMP_CD">2015239</Col>
+				<Col id="VEN_ITEM04">101</Col>
+				<Col id="VEN_ITEM05">101</Col>
+				<Col id="VEN_ITEM06">102</Col>
+				<Col id="VEN_ITEM07">101</Col>
+				<Col id="VEN_ITEM08">101</Col>
+				<Col id="VEN_ITEM09">101</Col>
+				<Col id="VEN_ITEM10">101</Col>
+				<Col id="VEN_ITEM11">102</Col>
+				<Col id="VEN_ITEM12">101</Col>
+				<Col id="VEN_ITEM13">101</Col>
+				<Col id="VEN_ITEM14">101</Col>
+				<Col id="VEN_ITEM15">101</Col>
+				<Col id="VEN_ITEM16">101</Col>
+				<Col id="VEN_ITEM17">101</Col>
+				<Col id="VEN_ITEM18">101</Col>
+				<Col id="VEN_ITEM19">101</Col>
+				<Col id="VEN_ITEM20">101</Col>
+				<Col id="VEN_ITEM21">101</Col>
+				<Col id="VEN_ITEM22">101</Col>
+				<Col id="VEN_ITEM23">101</Col>
+				<Col id="VEN_ITEM24">101</Col>
+				<Col id="VEN_ITEM25">101</Col>
+				<Col id="VEN_ITEM26">101</Col>
+				<Col id="VEN_ITEM27">101</Col>
+				<Col id="VEN_ITEM28">101</Col>
+				<Col id="VEN_ITEM29">101</Col>
+				<Col id="VEN_ITEM30">101</Col>
+				<Col id="VEN_ITEM31">101</Col>
+				<Col id="VEN_ITEM32">101</Col>
+				<Col id="VEN_ITEM33">101</Col>
+				<Col id="VEN_ITEM34">101</Col>
+				<Col id="VEN_ITEM35">101</Col>
+				<Col id="VEN_ITEM36">101</Col>
+				<Col id="VEN_ITEM37">101</Col>
+				<Col id="VEN_ITEM38">101</Col>
+				<Col id="VEN_ITEM39">101</Col>
+				<Col id="VEN_ITEM40">101</Col>
+				<Col id="FILE_NAME">특별관리물질&#32;취급일지_1월.pdf</Col>
+			</Row>
+위와 같은 데이터 연속
+</Dataset>
+	<Dataset id="fsp_ds_cmd">
+		<ColumnInfo>
+			<Column id="TX_NAME" type="string" size="100"/>
+			<Column id="TYPE" type="string" size="10"/>
+			<Column id="SQL_ID" type="string" size="200"/>
+			<Column id="KEY_SQL_ID" type="string" size="200"/>
+			<Column id="KEY_INCREMENT" type="int" size="10"/>
+			<Column id="CALLBACK_SQL_ID" type="string" size="200"/>
+			<Column id="INSERT_SQL_ID" type="string" size="200"/>
+			<Column id="UPDATE_SQL_ID" type="string" size="200"/>
+			<Column id="DELETE_SQL_ID" type="string" size="200"/>
+			<Column id="SAVE_FLAG_COLUMN" type="string" size="200"/>
+			<Column id="USE_INPUT" type="string" size="1"/>
+			<Column id="USE_ORDER" type="string" size="1"/>
+			<Column id="KEY_ZERO_LEN" type="int" size="10"/>
+			<Column id="BIZ_NAME" type="string" size="100"/>
+			<Column id="PAGE_NO" type="int" size="10"/>
+			<Column id="PAGE_SIZE" type="int" size="10"/>
+			<Column id="READ_ALL" type="string" size="1"/>
+			<Column id="EXEC_TYPE" type="string" size="2"/>
+			<Column id="EXEC" type="string" size="1"/>
+			<Column id="FAIL" type="string" size="1"/>
+			<Column id="FAIL_MSG" type="string" size="200"/>
+			<Column id="EXEC_CNT" type="int" size="1"/>
+			<Column id="MSG" type="string" size="200"/>
+		</ColumnInfo>
+		<Rows>
+			<Row>
+				<Col id="TYPE">N</Col>
+				<Col id="SQL_ID">she/hp/hp7101:HP7103M_S_01</Col>
+				<Col id="KEY_INCREMENT">0</Col>
+				<Col id="KEY_ZERO_LEN">0</Col>
+				<Col id="EXEC_TYPE"></Col>
+				<Col id="EXEC">Y</Col>
+				<Col id="EXEC_CNT">15</Col>
+			</Row>
+		</Rows>
+	</Dataset>
+</Root>
+
