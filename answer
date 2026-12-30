@@ -1,11 +1,232 @@
-로그인 화면 HTTP Status: 200
-초기 SCOUTER 쿠키: True
-초기 JSESSIONID 쿠키: False
-사번: 2022032
-변경한 비밀번호:
-로그인 HTTP Status: 200
-응답 Set-Cookie 이름: ['JSESSIONID']
-ErrorCode: 없음
-ErrorMsg: 없음
-본인 계정 응답: True
-로그인 후 JSESSIONID 보유: True
+def query_ventilation(opener, cookies, user_id, column_info, local_ip):
+    from datetime import datetime, timedelta, timezone
+
+    month = datetime.now(
+        timezone(timedelta(hours=9))
+    ).strftime("%Y%m")
+
+    session_id = next(
+        (c.value for c in cookies if c.name == "JSESSIONID"),
+        "",
+    )
+    scouter = next(
+        (c.value for c in cookies if c.name == "SCOUTER"),
+        "",
+    )
+
+    if not session_id:
+        print("조회 중단: 로그인 세션이 없습니다.")
+        return
+
+    # 로그인 XML을 재사용하지 않고 조회 전용 XML을 생성.
+    # 비밀번호는 조회 요청에 포함하지 않음.
+    root = ET.Element("Root")
+    parameters = ET.SubElement(root, "Parameters")
+
+    parameter_values = [
+        ("JSESSIONID", session_id),
+        ("gv_para1", ""),
+        ("gv_para2", ""),
+        ("gv_para3", ""),
+        ("SCOUTER", scouter),
+        ("Max-Age", "2147483647"),
+        ("fsp_action", "xDefaultActionShe"),
+        ("fsp_cmd", "execute"),
+        ("GV_USER_ID", user_id),
+        ("GV_CORP", "HS"),
+        ("fsp_logId", "ALL_" + local_ip),
+        ("arg_FROM_DATE", month),
+        ("arg_TO_DATE", month),
+    ]
+
+    for name, value in parameter_values:
+        ET.SubElement(
+            parameters, "Parameter", id=name, type="STRING"
+        ).text = value
+
+    condition = ET.SubElement(root, "Dataset", id="ds_cond")
+    condition_columns = ET.SubElement(condition, "ColumnInfo")
+
+    for name in (
+        "COMP_CODE", "WRT_DEPTNM", "WRT_DEPTCD",
+        "FROM_DATE", "TO_DATE",
+    ):
+        ET.SubElement(
+            condition_columns,
+            "Column",
+            id=name,
+            type="STRING",
+            size="256",
+        )
+
+    condition_row = ET.SubElement(
+        ET.SubElement(condition, "Rows"), "Row"
+    )
+    for name, value in (
+        ("COMP_CODE", "DJ"),
+        ("FROM_DATE", month),
+        ("TO_DATE", month),
+    ):
+        ET.SubElement(condition_row, "Col", id=name).text = value
+
+    command = ET.SubElement(root, "Dataset", id="fsp_ds_cmd")
+
+    # 기존 로그인 코드의 명령 데이터셋 열 정의만 복사.
+    command.append(
+        ET.fromstring(ET.tostring(column_info, encoding="utf-8"))
+    )
+    command_row = ET.SubElement(
+        ET.SubElement(command, "Rows"), "Row"
+    )
+
+    for name, value in (
+        ("TYPE", "N"),
+        ("SQL_ID", "she/hp/hp7101:HP7101M_S_01"),
+        ("KEY_SQL_ID", ""),
+        ("KEY_INCREMENT", "0"),
+        ("CALLBACK_SQL_ID", ""),
+        ("INSERT_SQL_ID", ""),
+        ("UPDATE_SQL_ID", ""),
+        ("DELETE_SQL_ID", ""),
+        ("KEY_ZERO_LEN", "0"),
+        ("BIZ_NAME", ""),
+        ("EXEC_TYPE", "B"),
+    ):
+        ET.SubElement(command_row, "Col", id=name).text = value
+
+    body = ET.tostring(
+        root, encoding="utf-8", xml_declaration=True
+    )
+
+    # 로그인 성공 후 새로 발급된 세션값을 사용.
+    cookie_header = (
+        f"JSESSIONID={session_id}; "
+        "gv_para1=; gv_para2=; gv_para3=; "
+        f"SCOUTER={scouter}; Max-Age=2147483647;"
+    )
+
+    request = urllib.request.Request(
+        SERVICE,
+        data=body,
+        headers={
+            "Content-Type": "text/xml; charset=UTF-8",
+            "Referer": BASE + "/xp/she_hp/HP7101M.xfdl",
+            "User-Agent": USER_AGENT,
+            "Cookie": cookie_header,
+        },
+        method="POST",
+    )
+
+    print("\n=== 당월 조회 테스트 ===")
+    print("조회월:", month)
+    print("사업장 조건: DJ")
+
+    try:
+        with opener.open(request, timeout=45) as response:
+            print("조회 HTTP Status:", response.status)
+            data = response.read(20_000_001)
+    except urllib.error.HTTPError as error:
+        print("조회 HTTP 오류:", error.code)
+        return
+    except Exception as error:
+        print("조회 연결 오류:", type(error).__name__)
+        return
+
+    if len(data) > 20_000_000:
+        print("조회 중단: 응답 크기가 테스트 한도를 초과했습니다.")
+        return
+
+    try:
+        result = ET.fromstring(data)
+    except ET.ParseError:
+        print("조회 실패: XML 응답이 아닙니다.")
+        return
+
+    code = result.find('.//{*}Parameter[@id="ErrorCode"]')
+    message = result.find('.//{*}Parameter[@id="ErrorMsg"]')
+    code_value = (code.text or "").strip() if code is not None else ""
+
+    print("조회 ErrorCode:", code_value or "없음")
+    print(
+        "조회 ErrorMsg:",
+        message.text if message is not None else "없음",
+    )
+
+    if code_value != "0":
+        print("조회 성공을 확인하지 못했습니다.")
+        return
+
+    inspection_rows = []
+    inspection_dataset_found = False
+
+    for dataset in result.findall("./{*}Dataset"):
+        columns = {
+            c.get("id")
+            for c in dataset.findall("./{*}ColumnInfo/{*}Column")
+        }
+        rows = dataset.findall("./{*}Rows/{*}Row")
+
+        print(
+            "응답 Dataset:",
+            dataset.get("id"),
+            "/ 행 수:",
+            len(rows),
+        )
+
+        if {"VENTILA_DATE", "LOC_VENTILA_ID"}.issubset(columns):
+            inspection_dataset_found = True
+            for row in rows:
+                inspection_rows.append({
+                    c.get("id"): (c.text or "").strip()
+                    for c in row.findall("./{*}Col")
+                })
+
+    if not inspection_dataset_found:
+        print("점검 데이터셋을 식별하지 못했습니다.")
+        return
+
+    print("점검 데이터 수:", len(inspection_rows))
+
+    if not inspection_rows:
+        print("조회는 성공했으나 반환된 점검 데이터는 0건입니다.")
+        return
+
+    month_ok = all(
+        row.get("VENTILA_DATE") == month
+        for row in inspection_rows
+    )
+    site_ok = all(
+        row.get("COMP_CODE") == "DJ"
+        for row in inspection_rows
+    )
+
+    print("모든 행의 조회월 일치:", month_ok)
+    print("모든 행의 사업장 일치:", site_ok)
+
+    if month_ok and site_ok:
+        print("결과: 로그인 → 조회 → 범위 검증 성공")
+    else:
+        print("결과: 응답 수신 성공, 날짜 형식 또는 범위 추가 확인 필요")
+
+    print("이번 테스트에서는 XML 파일과 DB를 저장하지 않았습니다.")
+
+
+
+
+
+
+
+
+
+        if user_id in returned_ids and any(
+        cookie.name == "JSESSIONID" for cookie in cookies
+    ):
+        query_ventilation(
+            opener,
+            cookies,
+            user_id,
+            column_info,
+            local_ip,
+        )
+    else:
+        print("로그인이 확인되지 않아 조회하지 않았습니다.")
