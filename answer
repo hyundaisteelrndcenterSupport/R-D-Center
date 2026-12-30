@@ -1,223 +1,167 @@
-리퀘스트
+"""AED team/year summary collector. Reuses existing local credentials and transport.
+Run: python collect_aed.py --year 2026
+"""
+import argparse
+import contextlib
+import http.cookiejar
+import io
+import json
+from pathlib import Path
+import socket
+import sqlite3
+import urllib.request
+import uuid
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation
+import xml.etree.ElementTree as ET
 
-POST http://gqms.hyundai-steel.com/XMain HTTP/1.1
-Host: gqms.hyundai-steel.com
-Accept: */*
-Accept-Encoding: gzip, deflate
-Cache-Control: no-cache
-Content-Type: text/xml; charset=UTF-8
-Referer: https://gqms.hyundai-steel.com/xp/she_sp/SMN2002M.xfdl
-User-Agent: XPLATFORM/9.1 (compatible; Mozilla/4.0; MSIE7.0; Device=Win64; OS=Professional; Screen=1920*1080*16M)
-Cookie: JSESSIONID=숨김데이터; gv_para1=; gv_para2=; gv_para3=; SCOUTER=z7ntdpg5r9s553; Max-Age=2147483647; HttpOnly=;
-Content-Length: 3107
-Connection: Keep-Alive
-Pragma: no-cache
-
-<?xml version="1.0" encoding="utf-8"?>
-<Root>
-	<Parameters>
-		<Parameter id="JSESSIONID" type="STRING">BCD234F610233FEC3972315D4B719BB2.worker_A</Parameter>
-		<Parameter id="gv_para1" type="STRING"></Parameter>
-		<Parameter id="gv_para2" type="STRING"></Parameter>
-		<Parameter id="gv_para3" type="STRING"></Parameter>
-		<Parameter id="SCOUTER" type="STRING">z7ntdpg5r9s553</Parameter>
-		<Parameter id="Max-Age" type="STRING">2147483647</Parameter>
-		<Parameter id="HttpOnly" type="STRING"></Parameter>
-		<Parameter id="fsp_action" type="STRING">xDefaultActionShe</Parameter>
-		<Parameter id="fsp_cmd" type="STRING">execute</Parameter>
-		<Parameter id="GV_USER_ID" type="STRING">2022032</Parameter>
-		<Parameter id="GV_CORP" type="STRING">HS</Parameter>
-		<Parameter id="fsp_logId" type="STRING">ALL_10.216.154.37</Parameter>
-	</Parameters>
-	<Dataset id="ds_cond">
-		<ColumnInfo>
-			<Column id="COMP_CODE" type="STRING" size="256"/>
-			<Column id="DEPT_CD" type="STRING" size="256"/>
-			<Column id="DEPT_NM" type="STRING" size="256"/>
-			<Column id="BIZDIV_CD" type="STRING" size="256"/>
-			<Column id="YYYY" type="STRING" size="256"/>
-			<Column id="CHECK_STAT" type="STRING" size="256"/>
-			<Column id="SAUP_BU" type="STRING" size="256"/>
-		</ColumnInfo>
-		<Rows>
-			<Row>
-				<Col id="COMP_CODE">DJ</Col>
-				<Col id="YYYY">2026</Col>
-			</Row>
-		</Rows>
-	</Dataset>
-	<Dataset id="fsp_ds_cmd">
-		<ColumnInfo>
-			<Column id="TX_NAME" type="STRING" size="100"/>
-			<Column id="TYPE" type="STRING" size="10"/>
-			<Column id="SQL_ID" type="STRING" size="200"/>
-			<Column id="KEY_SQL_ID" type="STRING" size="200"/>
-			<Column id="KEY_INCREMENT" type="INT" size="10"/>
-			<Column id="CALLBACK_SQL_ID" type="STRING" size="200"/>
-			<Column id="INSERT_SQL_ID" type="STRING" size="200"/>
-			<Column id="UPDATE_SQL_ID" type="STRING" size="200"/>
-			<Column id="DELETE_SQL_ID" type="STRING" size="200"/>
-			<Column id="SAVE_FLAG_COLUMN" type="STRING" size="200"/>
-			<Column id="USE_INPUT" type="STRING" size="1"/>
-			<Column id="USE_ORDER" type="STRING" size="1"/>
-			<Column id="KEY_ZERO_LEN" type="INT" size="10"/>
-			<Column id="BIZ_NAME" type="STRING" size="100"/>
-			<Column id="PAGE_NO" type="INT" size="10"/>
-			<Column id="PAGE_SIZE" type="INT" size="10"/>
-			<Column id="READ_ALL" type="STRING" size="1"/>
-			<Column id="EXEC_TYPE" type="STRING" size="2"/>
-			<Column id="EXEC" type="STRING" size="1"/>
-			<Column id="FAIL" type="STRING" size="1"/>
-			<Column id="FAIL_MSG" type="STRING" size="200"/>
-			<Column id="EXEC_CNT" type="INT" size="1"/>
-			<Column id="MSG" type="STRING" size="200"/>
-		</ColumnInfo>
-		<Rows>
-			<Row>
-				<Col id="TYPE">N</Col>
-				<Col id="SQL_ID">she:sp/smn2002/SMN2002M_S02</Col>
-				<Col id="KEY_SQL_ID"/>
-				<Col id="KEY_INCREMENT">0</Col>
-				<Col id="CALLBACK_SQL_ID"/>
-				<Col id="INSERT_SQL_ID"/>
-				<Col id="UPDATE_SQL_ID"/>
-				<Col id="DELETE_SQL_ID"/>
-				<Col id="KEY_ZERO_LEN">0</Col>
-				<Col id="BIZ_NAME"/>
-				<Col id="EXEC_TYPE">B</Col>
-			</Row>
-		</Rows>
-	</Dataset>
-</Root>
+BASE = Path(__file__).resolve().parent
+FIELDS = ['TEAM','TEAM_NM','COMP_CODE','COMP_CODE_NM','SAUP_BU','SAUP_BU_NM','AED_CNT']
+FIELDS += [key for month in range(1,13) for key in (f'M{month:02}',f'M{month:02}_NM')]
+SQL_ID = 'she:sp/smn2002/SMN2002M_S02'
 
 
-리스판스
+def validate(root, expected=None):
+    codes = root.findall('./{*}Parameters/{*}Parameter[@id="ErrorCode"]')
+    if len(codes)!=1 or (codes[0].text or '').strip()!='0':
+        raise ValueError('조회 ErrorCode=0 확인 실패')
+    datasets=root.findall('./{*}Dataset[@id="ds_list"]')
+    if len(datasets)!=1:
+        raise ValueError('AED ds_list 데이터셋 확인 실패')
+    ds=datasets[0]
+    cols={n.get('id') for n in ds.findall('./{*}ColumnInfo/{*}Column')}
+    if not set(FIELDS)<=cols:
+        raise ValueError('AED 필수 컬럼 누락')
+    result=[]; keys=set()
+    for element in ds.findall('./{*}Rows/{*}Row'):
+        values={n.get('id'):(n.text or '').strip() for n in element.findall('./{*}Col')}
+        record={field:values.get(field,'') for field in FIELDS}
+        key=(record['COMP_CODE'],record['SAUP_BU'],record['TEAM'])
+        if key[0]!='DJ' or not key[2] or key in keys:
+            raise ValueError('사업장 불일치, 팀 코드 누락 또는 중복 팀 키')
+        try:
+            count=Decimal(record['AED_CNT'])
+            if not count.is_finite() or count<0 or count!=count.to_integral_value():
+                raise ValueError('AED 수량이 유효하지 않습니다.')
+        except InvalidOperation:
+            raise ValueError('AED 수량 형식 오류') from None
+        keys.add(key); result.append(record)
+    if expected is not None and len(result)!=expected:
+        raise ValueError('화면 확인 건수와 응답 건수가 다릅니다.')
+    # Compare only the matching command's reported count, when present.
+    for row in root.findall('./{*}Dataset[@id="fsp_ds_cmd"]/{*}Rows/{*}Row'):
+        values={n.get('id'):(n.text or '').strip() for n in row.findall('./{*}Col')}
+        if values.get('SQL_ID')==SQL_ID:
+            if values.get('FAIL')=='Y' or values.get('EXEC') not in ('Y',None,''):
+                raise ValueError('서버 명령 실행 실패')
+            reported=values.get('EXEC_CNT','')
+            if reported and int(reported)!=len(result):
+                raise ValueError('EXEC_CNT와 수신 행 수 불일치')
+    return result
 
-HTTP/1.1 200 200
-Date: Wed, 30 Dec 2026 05:03:31 GMT
-Server: Apache
-Access-Control-Allow-Methods: POST,GET,OPTIONS,DELETE
-Access-Control-Max-Age: 3600
-Access-Control-Allow-Headers: x-requested-with
-Access-Control-Allow-Origin: 
-Keep-Alive: timeout=5, max=95
-Connection: Keep-Alive
-Content-Type: text/xml;charset=UTF-8
-Content-Length: 77151
 
-<?xml version="1.0" encoding="UTF-8"?>
-<Root xmlns="http://www.tobesoft.com/platform/dataset" ver="5000">
-	<Parameters>
-		<Parameter id="ErrorCode" type="int">0</Parameter>
-		<Parameter id="ErrorMsg" type="string">ok</Parameter>
-	</Parameters>
-	<Dataset id="ds_list">
-		<ColumnInfo>
-			<Column id="TEAM" type="string" size="30"/>
-			<Column id="TEAM_NM" type="string" size="100"/>
-			<Column id="COMP_CODE" type="string" size="10"/>
-			<Column id="COMP_CODE_NM" type="string" size="10000"/>
-			<Column id="SAUP_BU" type="string" size="30"/>
-			<Column id="SAUP_BU_NM" type="string" size="100"/>
-			<Column id="AED_CNT" type="bigdecimal" size="45"/>
-			<Column id="M01" type="string" size="10"/>
-			<Column id="M01_NM" type="string" size="10000"/>
-			<Column id="M02" type="string" size="10"/>
-			<Column id="M02_NM" type="string" size="10000"/>
-			<Column id="M03" type="string" size="10"/>
-			<Column id="M03_NM" type="string" size="10000"/>
-			<Column id="M04" type="string" size="10"/>
-			<Column id="M04_NM" type="string" size="10000"/>
-			<Column id="M05" type="string" size="10"/>
-			<Column id="M05_NM" type="string" size="10000"/>
-			<Column id="M06" type="string" size="10"/>
-			<Column id="M06_NM" type="string" size="10000"/>
-			<Column id="M07" type="string" size="10"/>
-			<Column id="M07_NM" type="string" size="10000"/>
-			<Column id="M08" type="string" size="10"/>
-			<Column id="M08_NM" type="string" size="10000"/>
-			<Column id="M09" type="string" size="10"/>
-			<Column id="M09_NM" type="string" size="10000"/>
-			<Column id="M10" type="string" size="10"/>
-			<Column id="M10_NM" type="string" size="10000"/>
-			<Column id="M11" type="string" size="10"/>
-			<Column id="M11_NM" type="string" size="10000"/>
-			<Column id="M12" type="string" size="10"/>
-			<Column id="M12_NM" type="string" size="10000"/>
-		</ColumnInfo>
-		<Rows>
-			<Row>
-				<Col id="TEAM">0123</Col>
-				<Col id="TEAM_NM">보건운영팀</Col>
-				<Col id="COMP_CODE">DJ</Col>
-				<Col id="COMP_CODE_NM">당진</Col>
-				<Col id="SAUP_BU">20144</Col>
-				<Col id="SAUP_BU_NM">SHE본부</Col>
-				<Col id="AED_CNT">3</Col>
-				<Col id="M01">03</Col>
-				<Col id="M01_NM">양호</Col>
-				<Col id="M02">03</Col>
-				<Col id="M02_NM">양호</Col>
-				<Col id="M03">03</Col>
-				<Col id="M03_NM">양호</Col>
-				<Col id="M04">03</Col>
-				<Col id="M04_NM">양호</Col>
-				<Col id="M05">03</Col>
-				<Col id="M05_NM">양호</Col>
-				<Col id="M06">03</Col>
-				<Col id="M06_NM">양호</Col>
-				<Col id="M07">03</Col>
-				<Col id="M07_NM">양호</Col>
-				<Col id="M08">03</Col>
-				<Col id="M08_NM">양호</Col>
-				<Col id="M09">03</Col>
-				<Col id="M09_NM">양호</Col>
-				<Col id="M10">03</Col>
-				<Col id="M10_NM">양호</Col>
-				<Col id="M11">03</Col>
-				<Col id="M11_NM">양호</Col>
-				<Col id="M12">03</Col>
-				<Col id="M12_NM">양호</Col>
-			</Row>
-위의 내용 반복
-	</Dataset>
-	<Dataset id="fsp_ds_cmd">
-		<ColumnInfo>
-			<Column id="TX_NAME" type="string" size="100"/>
-			<Column id="TYPE" type="string" size="10"/>
-			<Column id="SQL_ID" type="string" size="200"/>
-			<Column id="KEY_SQL_ID" type="string" size="200"/>
-			<Column id="KEY_INCREMENT" type="int" size="10"/>
-			<Column id="CALLBACK_SQL_ID" type="string" size="200"/>
-			<Column id="INSERT_SQL_ID" type="string" size="200"/>
-			<Column id="UPDATE_SQL_ID" type="string" size="200"/>
-			<Column id="DELETE_SQL_ID" type="string" size="200"/>
-			<Column id="SAVE_FLAG_COLUMN" type="string" size="200"/>
-			<Column id="USE_INPUT" type="string" size="1"/>
-			<Column id="USE_ORDER" type="string" size="1"/>
-			<Column id="KEY_ZERO_LEN" type="int" size="10"/>
-			<Column id="BIZ_NAME" type="string" size="100"/>
-			<Column id="PAGE_NO" type="int" size="10"/>
-			<Column id="PAGE_SIZE" type="int" size="10"/>
-			<Column id="READ_ALL" type="string" size="1"/>
-			<Column id="EXEC_TYPE" type="string" size="2"/>
-			<Column id="EXEC" type="string" size="1"/>
-			<Column id="FAIL" type="string" size="1"/>
-			<Column id="FAIL_MSG" type="string" size="200"/>
-			<Column id="EXEC_CNT" type="int" size="1"/>
-			<Column id="MSG" type="string" size="200"/>
-		</ColumnInfo>
-		<Rows>
-			<Row>
-				<Col id="TYPE">N</Col>
-				<Col id="SQL_ID">she:sp/smn2002/SMN2002M_S02</Col>
-				<Col id="KEY_INCREMENT">0</Col>
-				<Col id="KEY_ZERO_LEN">0</Col>
-				<Col id="EXEC_TYPE"></Col>
-				<Col id="EXEC">Y</Col>
-				<Col id="EXEC_CNT">72</Col>
-			</Row>
-		</Rows>
-	</Dataset>
-</Root>
+def save(rows, year, db, output):
+    stamp=datetime.now(timezone(timedelta(hours=9))).isoformat(timespec='seconds')
+    run=uuid.uuid4().hex
+    output.mkdir(parents=True,exist_ok=True)
+    archive=output/f'aed_DJ_{year}_{run}.xml'
+    root=ET.Element('Root',requested_year=str(year),requested_site='DJ')
+    params=ET.SubElement(root,'Parameters')
+    ET.SubElement(params,'Parameter',id='ErrorCode',type='int').text='0'
+    ds=ET.SubElement(root,'Dataset',id='ds_list')
+    cols=ET.SubElement(ds,'ColumnInfo')
+    for field in FIELDS:
+        ET.SubElement(cols,'Column',id=field,type='string',size='10000')
+    body=ET.SubElement(ds,'Rows')
+    for record in rows:
+        row=ET.SubElement(body,'Row')
+        for field in FIELDS:
+            ET.SubElement(row,'Col',id=field).text=record[field]
+    with archive.open('xb') as f:
+        f.write(ET.tostring(root,encoding='utf-8',xml_declaration=True))
+    db.parent.mkdir(parents=True,exist_ok=True)
+    if db.exists() and db.stat().st_size:
+        backup_dir=output/'backups'; backup_dir.mkdir(exist_ok=True)
+        source=sqlite3.connect(db); dest=sqlite3.connect(backup_dir/f'{db.stem}_{run}.db')
+        try: source.backup(dest)
+        finally: source.close(); dest.close()
+    con=sqlite3.connect(db,timeout=30)
+    try:
+        con.execute('BEGIN IMMEDIATE')
+        con.execute('''CREATE TABLE IF NOT EXISTS aed_collection_runs(
+          run_id TEXT PRIMARY KEY,requested_year INTEGER NOT NULL,site TEXT NOT NULL,
+          collected_at TEXT NOT NULL,row_count INTEGER NOT NULL,xml_file TEXT NOT NULL)''')
+        con.execute('''CREATE TABLE IF NOT EXISTS aed_team_year_summary(
+          requested_year INTEGER NOT NULL,comp_code TEXT NOT NULL,business_code TEXT NOT NULL,
+          team_code TEXT NOT NULL,team_name TEXT NOT NULL,aed_count TEXT NOT NULL,
+          source_json TEXT NOT NULL,last_run_id TEXT NOT NULL,collected_at TEXT NOT NULL,
+          PRIMARY KEY(requested_year,comp_code,business_code,team_code))''')
+        for record in rows:
+            con.execute('''INSERT INTO aed_team_year_summary VALUES(?,?,?,?,?,?,?,?,?)
+            ON CONFLICT(requested_year,comp_code,business_code,team_code) DO UPDATE SET
+            team_name=excluded.team_name,aed_count=excluded.aed_count,source_json=excluded.source_json,
+            last_run_id=excluded.last_run_id,collected_at=excluded.collected_at''',
+            (year,record['COMP_CODE'],record['SAUP_BU'],record['TEAM'],record['TEAM_NM'],
+             record['AED_CNT'],json.dumps(record,ensure_ascii=False),run,stamp))
+        con.execute('INSERT INTO aed_collection_runs VALUES(?,?,?,?,?,?)',
+                    (run,year,'DJ',stamp,len(rows),str(archive)))
+        con.commit()
+    except Exception:
+        con.rollback(); raise
+    finally: con.close()
+    return archive
 
+
+def main():
+    parser=argparse.ArgumentParser(description='DJ AED 팀별 연간 현황 1회 수집')
+    parser.add_argument('--year',type=int,default=datetime.now(timezone(timedelta(hours=9))).year)
+    parser.add_argument('--db',type=Path,default=BASE/'SafetyQuest.db')
+    parser.add_argument('--output',type=Path,default=BASE/'collected'/'aed')
+    parser.add_argument('--expected-count',type=int)
+    args=parser.parse_args()
+    if not 2000<=args.year<=2100: parser.error('연도를 확인하세요.')
+    # Credentials exist only in the user's local configured collector.
+    import SafetyQuest_Unattended_Collector as settings
+    t=settings.load_transport(BASE/'Test_HTTPS_Login_Full.py')
+    uid=settings.USER_ID.strip(); password=settings.PASSWORD
+    if not uid or not password or uid=='YOUR_EMPLOYEE_ID' or password=='YOUR_PASSWORD':
+        raise ValueError('기존 무입력 수집기의 사번·비밀번호 설정을 확인하세요.')
+    jar=http.cookiejar.CookieJar()
+    opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar),t.NoRedirect())
+    with opener.open(t.LOGIN_PAGE,timeout=15) as response:
+        if response.status!=200: raise ValueError('로그인 화면 연결 실패')
+    ip=socket.gethostbyname(socket.gethostname())
+    with contextlib.redirect_stdout(io.StringIO()):
+        success=t.login(opener,jar,uid,password,ip)
+    if not success: raise ValueError('로그인 실패. 재시도하지 않고 종료합니다.')
+    sid=t.cookie_value(jar,'JSESSIONID'); scouter=t.cookie_value(jar,'SCOUTER')
+    root=ET.Element('Root')
+    t.add_parameters(root,[('JSESSIONID',sid),('gv_para1',''),('gv_para2',''),('gv_para3',''),
+      ('SCOUTER',scouter),('Max-Age','2147483647'),('HttpOnly',''),
+      ('fsp_action','xDefaultActionShe'),('fsp_cmd','execute'),('GV_USER_ID',uid),
+      ('GV_CORP','HS'),('fsp_logId','ALL_'+ip)])
+    ds=ET.SubElement(root,'Dataset',id='ds_cond'); cols=ET.SubElement(ds,'ColumnInfo')
+    for name in ('COMP_CODE','DEPT_CD','DEPT_NM','BIZDIV_CD','YYYY','CHECK_STAT','SAUP_BU'):
+        ET.SubElement(cols,'Column',id=name,type='STRING',size='256')
+    row=ET.SubElement(ET.SubElement(ds,'Rows'),'Row')
+    ET.SubElement(row,'Col',id='COMP_CODE').text='DJ'
+    ET.SubElement(row,'Col',id='YYYY').text=str(args.year)
+    t.add_command(root,SQL_ID)
+    with contextlib.redirect_stdout(io.StringIO()):
+        result=t.post_xml(opener,root,t.BASE+'/xp/she_sp/SMN2002M.xfdl',
+                          t.make_cookie_header(sid,scouter),'AED')
+    if result is None: raise ValueError('AED 응답 수신 실패')
+    rows=validate(result,args.expected_count)
+    path=save(rows,args.year,args.db,args.output)
+    print(f'AED DJ {args.year}: {len(rows)}개 팀 행 검증·XML 저장·DB 반영 성공')
+    print('XML:',path)
+    print('DB:',args.db)
+    print('연도는 조회 요청 기준입니다. 응답 자체에 연도 컬럼은 없습니다.')
+
+
+if __name__=='__main__':
+    try: main()
+    except KeyboardInterrupt: print('수집 종료')
+    except Exception as error:
+        print('수집 실패:',str(error) if isinstance(error,ValueError) else type(error).__name__)
+        raise SystemExit(1)
