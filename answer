@@ -1,27 +1,255 @@
-로그인 화면 HTTP Status: 200
-초기 SCOUTER 쿠키: True
-초기 JSESSIONID 쿠키: False
-사번: 2022032
-변경한 비밀번호(입력 후 Enter):
-로그인 HTTP Status: 200
-로그인 Set-Cookie 이름: ['JSESSIONID']
-로그인 ErrorCode: 없음
-로그인 ErrorMsg: 없음
-본인 계정 응답: True
-로그인 후 JSESSIONID 보유: True
+"""Use the previously successful Test_HTTPS_Login_Full.py as transport.
+No passwords, session cookies, or login responses are written to disk.
+"""
+import argparse
+import contextlib
+import getpass
+import http.cookiejar
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import socket
+import sqlite3
+import sys
+import time
+import urllib.request
+import uuid
+import warnings
+from datetime import datetime, timedelta, timezone
+import xml.etree.ElementTree as ET
 
-=== 당월 조회 테스트 ===
-조회월: 202612
-사업장 조건: DJ
-조회 HTTP Status: 200
-조회 Set-Cookie 이름: []
-조회 ErrorCode: 0
-조회 ErrorMsg: ok
-응답 Dataset: ds_List / 행 수: 50
-응답 Dataset: fsp_ds_cmd / 행 수: 1
-점검 데이터 수: 50
-모든 행의 조회월 일치: True
-모든 행의 사업장 일치: True
-결과: 로그인 → 조회 → 범위 검증 성공
+BASE = Path(__file__).resolve().parent
+KST = timezone(timedelta(hours=9))
+FIELDS = ('LOC_VENTILA_ID', 'GUBUN', 'VENTILA_DATE', 'COMP_CODE',
+          'WRT_DEPTNM', 'WRT_DEPTCD', 'VENTILA_YN', 'VEN_ITEM01',
+          'VEN_ITEM02', 'VEN_ITEM03', 'FILE_NAME')
 
-테스트 종료: XML 파일과 DB는 저장하지 않았습니다.
+
+def now():
+    return datetime.now(KST)
+
+
+def load_transport(path):
+    spec = importlib.util.spec_from_file_location('sq_verified_transport', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    for name in ('NoRedirect', 'login', 'add_parameters', 'add_command',
+                 'make_cookie_header', 'post_xml', 'cookie_value'):
+        if not callable(getattr(module, name, None)):
+            raise ValueError('성공했던 최신 전체 테스트 파일이 아닙니다: ' + name)
+    if module.SERVICE != 'https://gqms.hyundai-steel.com/XMain':
+        raise ValueError('검증한 HTTPS 서비스 주소와 다릅니다.')
+    return module
+
+
+def fetch(transport, user_id, password, month):
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPCookieProcessor(jar), transport.NoRedirect())
+    with opener.open(transport.LOGIN_PAGE, timeout=15) as response:
+        if response.status != 200:
+            raise ValueError('로그인 화면 연결 실패')
+    local_ip = socket.gethostbyname(socket.gethostname())
+    # Prevent server error details / user information from leaking into logs.
+    with contextlib.redirect_stdout(io.StringIO()):
+        success = transport.login(opener, jar, user_id, password, local_ip)
+    if not success:
+        raise ValueError('로그인 실패. 자동 재시도 없이 종료합니다.')
+    sid = transport.cookie_value(jar, 'JSESSIONID')
+    scouter = transport.cookie_value(jar, 'SCOUTER')
+    root = ET.Element('Root')
+    transport.add_parameters(root, [
+        ('JSESSIONID', sid), ('gv_para1', ''), ('gv_para2', ''), ('gv_para3', ''),
+        ('SCOUTER', scouter), ('Max-Age', '2147483647'),
+        ('fsp_action', 'xDefaultActionShe'), ('fsp_cmd', 'execute'),
+        ('GV_USER_ID', user_id), ('GV_CORP', 'HS'), ('fsp_logId', 'ALL_' + local_ip),
+        ('arg_FROM_DATE', month), ('arg_TO_DATE', month)])
+    ds = ET.SubElement(root, 'Dataset', id='ds_cond')
+    columns = ET.SubElement(ds, 'ColumnInfo')
+    for name in ('COMP_CODE', 'WRT_DEPTNM', 'WRT_DEPTCD', 'FROM_DATE', 'TO_DATE'):
+        ET.SubElement(columns, 'Column', id=name, type='STRING', size='256')
+    row = ET.SubElement(ET.SubElement(ds, 'Rows'), 'Row')
+    for name, value in (('COMP_CODE', 'DJ'), ('FROM_DATE', month), ('TO_DATE', month)):
+        ET.SubElement(row, 'Col', id=name).text = value
+    transport.add_command(root, 'she/hp/hp7101:HP7101M_S_01')
+    with contextlib.redirect_stdout(io.StringIO()):
+        result = transport.post_xml(opener, root, transport.BASE + '/xp/she_hp/HP7101M.xfdl',
+                                   transport.make_cookie_header(sid, scouter), '조회')
+    if result is None:
+        raise ValueError('조회 응답 수신 실패')
+    return result
+
+
+def validate(root, month, expected_count=None):
+    codes = root.findall('./{*}Parameters/{*}Parameter[@id="ErrorCode"]')
+    if len(codes) != 1 or (codes[0].text or '').strip() != '0':
+        raise ValueError('조회 ErrorCode=0 확인 실패')
+    datasets = root.findall('./{*}Dataset[@id="ds_List"]')
+    if len(datasets) != 1:
+        raise ValueError('ds_List 데이터셋이 하나가 아닙니다.')
+    ds = datasets[0]
+    definitions = {c.get('id') for c in ds.findall('./{*}ColumnInfo/{*}Column')}
+    if not {'LOC_VENTILA_ID', 'VENTILA_DATE', 'COMP_CODE', 'WRT_DEPTNM'} <= definitions:
+        raise ValueError('점검 필수 컬럼 누락')
+    rows, keys = [], set()
+    for element in ds.findall('./{*}Rows/{*}Row'):
+        values = {c.get('id'): (c.text or '').strip() for c in element.findall('./{*}Col')}
+        record = {field: values.get(field, '') for field in FIELDS}
+        if record['VENTILA_DATE'] != month or record['COMP_CODE'] != 'DJ':
+            raise ValueError('조회월 또는 사업장 불일치')
+        key = (record['COMP_CODE'], record['LOC_VENTILA_ID'])
+        if not key[1] or key in keys:
+            raise ValueError('점검 ID 누락 또는 중복')
+        keys.add(key)
+        rows.append(record)
+    if expected_count is not None and len(rows) != expected_count:
+        raise ValueError('화면 확인 건수와 불일치: 예상 %d, 응답 %d' % (expected_count, len(rows)))
+    return rows
+
+
+def archive_xml(rows, path):
+    # Persist only the fields used by the existing collector, not the raw response.
+    root = ET.Element('Root')
+    params = ET.SubElement(root, 'Parameters')
+    ET.SubElement(params, 'Parameter', id='ErrorCode', type='int').text = '0'
+    ds = ET.SubElement(root, 'Dataset', id='ds_List')
+    columns = ET.SubElement(ds, 'ColumnInfo')
+    for name in FIELDS:
+        ET.SubElement(columns, 'Column', id=name, type='STRING', size='256')
+    elements = ET.SubElement(ds, 'Rows')
+    for record in rows:
+        row = ET.SubElement(elements, 'Row')
+        for name in FIELDS:
+            ET.SubElement(row, 'Col', id=name).text = record[name]
+    data = ET.tostring(root, encoding='utf-8', xml_declaration=True)
+    with path.open('xb') as stream:
+        stream.write(data)
+    return path
+
+
+def connect(db):
+    con = sqlite3.connect(db, timeout=30)
+    con.execute('''CREATE TABLE IF NOT EXISTS ventilation_inspection (
+        comp_code TEXT NOT NULL, inspection_id TEXT NOT NULL,
+        reference_month TEXT NOT NULL, source_team_name TEXT NOT NULL,
+        source_team_code TEXT, gubun TEXT, status_code TEXT, item01 TEXT,
+        item02 TEXT, item03 TEXT, attachment_name TEXT, collected_at TEXT NOT NULL,
+        PRIMARY KEY (comp_code, inspection_id))''')
+    con.execute('''CREATE TABLE IF NOT EXISTS import_log (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, file_name TEXT NOT NULL,
+        imported_at TEXT NOT NULL, row_count INTEGER NOT NULL)''')
+    return con
+
+
+def persist(rows, db, archive, month, backup_dir):
+    if db.exists() and db.stat().st_size:
+        backup_dir.mkdir(parents=True, exist_ok=True)
+        backup = backup_dir / (db.stem + '_' + uuid.uuid4().hex + '.db')
+        source = sqlite3.connect(db)
+        destination = sqlite3.connect(backup)
+        try:
+            source.backup(destination)
+        finally:
+            destination.close()
+            source.close()
+    con = connect(db)
+    timestamp = now().isoformat(timespec='seconds')
+    try:
+        con.execute('BEGIN IMMEDIATE')
+        for row in rows:
+            previous = con.execute(
+                'SELECT reference_month FROM ventilation_inspection WHERE comp_code=? AND inspection_id=?',
+                (row['COMP_CODE'], row['LOC_VENTILA_ID'])).fetchone()
+            if previous and previous[0] != month:
+                raise ValueError('과거 월의 점검 ID와 충돌: DB 변경을 취소했습니다.')
+            con.execute('''INSERT INTO ventilation_inspection (comp_code,inspection_id,reference_month,source_team_name,source_team_code,gubun,status_code,item01,item02,item03,attachment_name,collected_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+                ON CONFLICT(comp_code,inspection_id) DO UPDATE SET
+                source_team_name=excluded.source_team_name, source_team_code=excluded.source_team_code,
+                gubun=excluded.gubun,status_code=excluded.status_code,item01=excluded.item01,
+                item02=excluded.item02,item03=excluded.item03,attachment_name=excluded.attachment_name,
+                collected_at=excluded.collected_at''',
+                (row['COMP_CODE'], row['LOC_VENTILA_ID'], month, row['WRT_DEPTNM'], row['WRT_DEPTCD'],
+                 row['GUBUN'], row['VENTILA_YN'], row['VEN_ITEM01'], row['VEN_ITEM02'], row['VEN_ITEM03'],
+                 row['FILE_NAME'], timestamp))
+        con.execute('INSERT INTO import_log(file_name,imported_at,row_count) VALUES(?,?,?)',
+                    (archive.name, timestamp, len(rows)))
+        con.commit()
+    except Exception:
+        con.rollback()
+        raise
+    finally:
+        con.close()
+
+
+def write_status(path, data):
+    temporary = path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+    temporary.replace(path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description='검증된 HTTPS 로그인 기반 DJ 당월 수집')
+    parser.add_argument('--transport', type=Path, default=BASE / 'Test_HTTPS_Login_Full.py')
+    parser.add_argument('--db', type=Path, default=BASE / 'SafetyQuest.db')
+    parser.add_argument('--output', type=Path, default=BASE / 'collected')
+    parser.add_argument('--interval', type=int, default=0, help='반복 간격(초), 0=한 번')
+    parser.add_argument('--expected-count', type=int, help='동일 조건의 화면에서 확인한 응답 건수')
+    opt = parser.parse_args()
+    if opt.interval and opt.interval < 300:
+        parser.error('반복 간격은 최소 300초입니다.')
+    if opt.expected_count is not None and opt.expected_count < 0:
+        parser.error('예상 건수는 0 이상이어야 합니다.')
+    opt.db = opt.db.resolve()
+    opt.output.mkdir(parents=True, exist_ok=True)
+    opt.db.parent.mkdir(parents=True, exist_ok=True)
+    lock = opt.db.with_suffix(opt.db.suffix + '.collector.lock')
+    try:
+        descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    except FileExistsError:
+        print('중복 실행 방지: lock 파일이 있습니다. 실행 중인 수집기가 없는지 확인하세요.')
+        return 1
+    os.close(descriptor)
+    try:
+        transport = load_transport(opt.transport)
+        user_id = input('사번: ').strip()
+        with warnings.catch_warnings():
+            warnings.simplefilter('error', getpass.GetPassWarning)
+            password = getpass.getpass('비밀번호(표시되지 않음, 입력 후 Enter): ')
+        if not user_id or not password:
+            raise ValueError('사번 또는 비밀번호가 비었습니다.')
+        while True:
+            month = now().strftime('%Y%m')
+            state = {'last_attempt': now().isoformat(), 'month': month, 'site': 'DJ', 'ok': False}
+            try:
+                result = fetch(transport, user_id, password, month)
+                rows = validate(result, month, opt.expected_count)
+                archive = opt.output / ('ventilation_DJ_' + month + '_' + now().strftime('%Y%m%d_%H%M%S') + '_' + uuid.uuid4().hex[:8] + '.xml')
+                archive_xml(rows, archive)
+                state['xml'] = str(archive)
+                persist(rows, opt.db, archive, month, opt.output / 'backups')
+                state.update(ok=True, rows=len(rows), database=str(opt.db), last_success=now().isoformat())
+                print('%s DJ %s: %d건 검증·XML 저장·DB 반영 성공' % (now().isoformat(timespec='seconds'), month, len(rows)), flush=True)
+            except Exception as error:
+                state['error_type'] = type(error).__name__
+                print('수집 중단:', str(error) if isinstance(error, ValueError) else type(error).__name__, flush=True)
+                write_status(opt.output / 'collection_status.json', state)
+                return 1
+            write_status(opt.output / 'collection_status.json', state)
+            if not opt.interval:
+                return 0
+            print('다음 수집: %d초 후. 종료: Ctrl+C' % opt.interval, flush=True)
+            time.sleep(opt.interval)
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        print('\n수집 종료')
+    except Exception as error:
+        print('실행 실패:', str(error) if isinstance(error, (ValueError, FileNotFoundError)) else type(error).__name__)
+        sys.exit(1)
