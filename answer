@@ -1,9 +1,9 @@
 """Use the previously successful Test_HTTPS_Login_Full.py as transport.
-No passwords, session cookies, or login responses are written to disk.
+Credentials are configured locally below. Do not share the configured source file.
+Session cookies and login responses are not saved.
 """
 import argparse
 import contextlib
-import getpass
 import http.cookiejar
 import importlib.util
 import io
@@ -16,9 +16,13 @@ import sys
 import time
 import urllib.request
 import uuid
-import warnings
 from datetime import datetime, timedelta, timezone
 import xml.etree.ElementTree as ET
+
+# ===== 이 두 값만 본인 PC에서 수정하세요. 설정한 파일은 공유하지 마세요. =====
+USER_ID = "YOUR_EMPLOYEE_ID"
+PASSWORD = "YOUR_PASSWORD"
+# ========================================================================
 
 BASE = Path(__file__).resolve().parent
 KST = timezone(timedelta(hours=9))
@@ -212,13 +216,11 @@ def main():
         return 1
     os.close(descriptor)
     try:
+        user_id = USER_ID.strip()
+        password = PASSWORD
+        if not user_id or not password or user_id == "YOUR_EMPLOYEE_ID" or password == "YOUR_PASSWORD":
+            raise ValueError('파일 상단 USER_ID와 PASSWORD를 본인 PC에서 설정하세요.')
         transport = load_transport(opt.transport)
-        user_id = input('사번: ').strip()
-        with warnings.catch_warnings():
-            warnings.simplefilter('error', getpass.GetPassWarning)
-            password = getpass.getpass('비밀번호(표시되지 않음, 입력 후 Enter): ')
-        if not user_id or not password:
-            raise ValueError('사번 또는 비밀번호가 비었습니다.')
         while True:
             month = now().strftime('%Y%m')
             state = {'last_attempt': now().isoformat(), 'month': month, 'site': 'DJ', 'ok': False}
